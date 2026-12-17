@@ -1,0 +1,3997 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آموزش‌ها و قوانین فکشن فدرال</title>
+    <style>
+        /* ====================================================
+           فونت حروف و کاراکترهای انگلیسی و لاتین (Rubik)
+           ==================================================== */
+        @font-face {
+            font-family: 'RubikLatin';
+            src: url('./Rubik-Light.woff2') format('woff2');
+            font-weight: 100 300;
+            font-style: normal;
+            font-display: swap;
+            unicode-range: U+0000-00FF, U+0100-017F;
+        }
+
+        @font-face {
+            font-family: 'RubikLatin';
+            src: url('./Rubik-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+            unicode-range: U+0000-00FF, U+0100-017F;
+        }
+
+        @font-face {
+            font-family: 'RubikLatin';
+            src: url('./Rubik-Medium.woff2') format('woff2');
+            font-weight: 500 700;
+            font-style: normal;
+            font-display: swap;
+            unicode-range: U+0000-00FF, U+0100-017F;
+        }
+
+        @font-face {
+            font-family: 'RubikLatin';
+            src: url('./Rubik-Black.woff2') format('woff2');
+            font-weight: 800 900;
+            font-style: normal;
+            font-display: swap;
+            unicode-range: U+0000-00FF, U+0100-017F;
+        }
+
+        /* ====================================================
+           فونت اصلی متن فارسی (Pinar)
+           ==================================================== */
+        @font-face {
+            font-family: 'Pinar';
+            src: url('./Pinar-VF.woff2') format('woff2');
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* اتصال Pinar به عنوان MyCustomFont برای سازگاری کامل */
+        @font-face {
+            font-family: 'MyCustomFont';
+            src: url('./Pinar-VF.woff2') format('woff2');
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --main-font: 'RubikLatin', 'Pinar', 'MyCustomFont', sans-serif;
+
+            /* Professional Federal Palette (Light Theme) */
+            --fbi-blue: #092e5e;
+            --fbi-blue-light: #154687;
+            --fbi-blue-soft: #eef4fc;
+
+            --bg-page: #f1f5f9;
+            --bg-main: #ffffff;
+            --bg-card: #ffffff;
+            --bg-card-subtle: #f8fafc;
+
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+
+            --text-heading: #092e5e;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --text-dark: #0f172a;
+
+            /* Diverse Section Color Accents */
+            --color-agent: #2563eb;
+            --color-dea: #7c3aed;
+            --color-rules: #092e5e;
+            --color-arrest: #e11d48;
+            --color-punish: #ea580c;
+            --color-rank: #059669;
+            --color-weed: #16a34a;
+            --color-log: #0284c7;
+            --color-note: #d97706;
+
+            /* Departmental Frame Accents (Agent & DEA) */
+            --agent-accent: #475569;
+            --agent-border: #cbd5e1;
+            --agent-soft: #f8fafc;
+            --agent-pill-text: #334155;
+
+            --dea-accent: #c85a6a;
+            --dea-border: #fecdd3;
+            --dea-soft: #fff1f2;
+            --dea-pill-text: #9f1239;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--main-font);
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.85;
+            margin: 0;
+            padding: 0;
+            font-size: 15.5px;
+            direction: rtl;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Web Portal Top Header */
+        .site-header {
+            background-color: #ffffff;
+            border-top: 4px solid var(--fbi-blue);
+            border-bottom: 1px solid var(--border-light);
+            width: 100%;
+        }
+
+        .site-header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .header-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .header-badge-group {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .header-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 4px;
+        }
+
+        .pill-blue {
+            background-color: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .pill-green {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .pill-red {
+            background-color: #fcdcdc;
+            color: #651616;
+        }
+
+        .header-version {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            direction: ltr;
+        }
+
+        .header-main-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .header-logo {
+            flex-shrink: 0;
+        }
+
+        .header-titles {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .site-header h1 {
+            color: var(--fbi-blue);
+            margin: 0 0 3px 0;
+            font-size: 22px;
+            font-weight: 900;
+            line-height: 1.3;
+        }
+
+        .site-header p.subtitle {
+            color: var(--text-muted);
+            margin: 0;
+            font-size: 13.5px;
+            line-height: 1.5;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--fbi-blue);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-family: var(--main-font);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* Mobile Sticky Horizontal Nav Bar */
+        .mobile-nav-bar {
+            display: none;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-medium);
+            padding: 8px 12px;
+            gap: 8px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .mobile-nav-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .mobile-nav-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background-color: var(--bg-card-subtle);
+            color: var(--text-main);
+            border: 1px solid var(--border-medium);
+            border-radius: 999px;
+            font-family: var(--main-font);
+            font-size: 12.5px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.15s ease;
+        }
+
+        .mobile-nav-pill .section-icon {
+            width: 15px;
+            height: 15px;
+        }
+
+        .mobile-nav-pill.active {
+            background-color: var(--fbi-blue);
+            color: #ffffff;
+            border-color: var(--fbi-blue);
+        }
+
+        .mobile-nav-pill.active .section-icon {
+            color: #ffffff !important;
+        }
+
+        /* Main 2-Column Web App Shell */
+        .app-shell {
+            width: 100%;
+            max-width: 1200px;
+            margin: 20px auto 32px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 270px 1fr;
+            gap: 22px;
+            align-items: start;
+            flex: 1;
+        }
+
+        /* Desktop Sidebar Navigation */
+        .side-nav {
+            position: sticky;
+            top: 18px;
+            background-color: #ffffff;
+            border: 1px solid var(--border-medium);
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .side-nav-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 6px 10px 6px;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed var(--border-medium);
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--fbi-blue);
+        }
+
+        .side-nav-close {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--border-medium);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-family: var(--main-font);
+            font-size: 12px;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .side-nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            width: 100%;
+            padding: 9px 10px;
+            background-color: transparent;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            font-family: var(--main-font);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--bg-card-subtle);
+            border-color: var(--border-light);
+        }
+
+        .nav-btn.active {
+            background-color: var(--fbi-blue-soft);
+            border-color: #93c5fd;
+            color: var(--fbi-blue);
+            font-weight: 700;
+        }
+
+        .nav-btn-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            background-color: #e2e8f0;
+            color: var(--fbi-blue);
+            font-size: 10.5px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .nav-btn.active .nav-btn-num {
+            background-color: var(--fbi-blue);
+            color: #ffffff;
+        }
+
+        .nav-btn .section-icon {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+        }
+
+        .nav-btn-label {
+            flex: 1;
+            line-height: 1.4;
+        }
+
+        .main-content {
+            min-width: 0;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+            animation: fadeInTab 0.18s ease-out;
+        }
+
+        @keyframes fadeInTab {
+            from {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-pager {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 16px;
+            padding: 12px 16px;
+            background-color: #ffffff;
+            border: 1px solid var(--border-medium);
+            border-radius: 8px;
+        }
+
+        .pager-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            background-color: var(--bg-card-subtle);
+            color: var(--fbi-blue);
+            border: 1px solid var(--border-medium);
+            border-radius: 6px;
+            font-family: var(--main-font);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .pager-btn:hover:not(:disabled) {
+            background-color: var(--fbi-blue);
+            color: #ffffff;
+            border-color: var(--fbi-blue);
+        }
+
+        .pager-btn:disabled {
+            opacity: 0.4;
+            cursor: default;
+        }
+
+        .pager-indicator {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        /* Section Cards */
+        section {
+            background-color: var(--bg-card);
+            border: 2px solid var(--border-light);
+            border-radius: 8px;
+            padding: 22px 24px;
+            margin-bottom: 20px;
+            page-break-inside: auto;
+            break-inside: auto;
+            scroll-margin-top: 18px;
+        }
+
+        /* Departmental Sections (Model 5: Pastel Frame + Ribbon Start + Dashed End Bar) */
+        .dept-section {
+            background-color: #ffffff;
+            border-radius: 6px;
+            padding: 0;
+        }
+
+        .dept-agent {
+            border: 2px solid var(--agent-border);
+        }
+
+        .dept-dea {
+            border: 2px solid var(--dea-border);
+        }
+
+        .dept-ribbon {
+            padding: 5px 18px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 4px 4px 0 0;
+            break-after: avoid;
+            page-break-after: avoid;
+        }
+
+        .dept-agent .dept-ribbon {
+            background-color: var(--agent-accent);
+        }
+
+        .dept-dea .dept-ribbon {
+            background-color: var(--dea-accent);
+        }
+
+        .dept-body {
+            padding: 20px 24px 16px 24px;
+        }
+
+        .dept-end-bar {
+            padding: 6px 18px;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-align: center;
+            border-top: 1.5px dashed;
+            border-radius: 0 0 4px 4px;
+            break-before: avoid;
+            page-break-before: avoid;
+        }
+
+        .dept-agent .dept-end-bar {
+            background-color: var(--agent-soft);
+            color: var(--agent-pill-text);
+            border-top-color: var(--agent-border);
+        }
+
+        .dept-dea .dept-end-bar {
+            background-color: var(--dea-soft);
+            color: var(--dea-pill-text);
+            border-top-color: var(--dea-border);
+        }
+
+        /* Team Photo Frame & Placeholder */
+        .dept-photo-frame {
+            margin: 14px 0 18px 0;
+            border: 1.5px solid var(--border-medium);
+            border-radius: 6px;
+            background-color: #ffffff;
+            overflow: hidden;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .dept-agent .dept-photo-frame {
+            border-color: var(--agent-border);
+        }
+
+        .dept-dea .dept-photo-frame {
+            border-color: var(--dea-border);
+        }
+
+        .dept-photo-placeholder {
+            height: 210px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px;
+            text-align: center;
+            border-bottom: 1px dashed var(--border-medium);
+        }
+
+        .dept-agent .dept-photo-placeholder {
+            background-color: var(--agent-soft);
+            color: var(--agent-pill-text);
+            border-bottom-color: var(--agent-border);
+        }
+
+        .dept-dea .dept-photo-placeholder {
+            background-color: var(--dea-soft);
+            color: var(--dea-pill-text);
+            border-bottom-color: var(--dea-border);
+        }
+
+        .dept-photo-placeholder-title {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .dept-photo-placeholder-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .dept-photo-img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .dept-photo-caption {
+            padding: 7px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            color: var(--text-muted);
+            background-color: #ffffff;
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* Page break marker */
+        .page-break {
+            display: block;
+            height: 0;
+            margin: 0;
+            padding: 0;
+            border: none;
+        }
+
+        /* Section Headings (h2) - Model 6: Framed Box Style (Ultra-fast vector rendering for PDF) */
+        h2 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #092e5e;
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0 0 18px 0;
+            padding: 12px 18px;
+            background-color: #f8fafc;
+            border: 2px solid #092e5e;
+            border-right: 8px solid #092e5e;
+            border-radius: 4px;
+            line-height: 1.35;
+            break-after: avoid;
+            page-break-after: avoid;
+            scroll-margin-top: 18px;
+        }
+
+        h2 .section-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+
+
+        /* ====================================================
+           استایل اختصاصی فهرست منو (Table of Contents)
+           ==================================================== */
+        .toc-section {
+            background-color: var(--bg-card);
+            border: 2px solid var(--border-light);
+            border-radius: 6px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .toc-header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed var(--border-medium);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .toc-header-title {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            gap: 8px;
+            font-size: 15.5px;
+            font-weight: 800;
+            color: var(--fbi-blue);
+            flex-wrap: wrap;
+        }
+
+        .toc-header-title .section-icon,
+        h3.section-sub-header .section-icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        h3.section-sub-header {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            gap: 8px;
+            margin: 0 0 12px 0;
+            padding: 0 0 8px 0;
+            background-color: transparent;
+            border: none;
+            border-bottom: 1px dashed var(--border-medium);
+            border-radius: 0;
+            font-size: 15.5px;
+            font-weight: 800;
+            color: var(--fbi-blue);
+            line-height: 1.5;
+            break-after: avoid;
+            page-break-after: avoid;
+        }
+
+        .toc-header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-right: auto;
+            background-color: #fffbeb;
+            color: #b45309;
+            border: 1px dashed #fcd34d;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .toc-item-full {
+            grid-column: 1 / -1;
+        }
+
+        .toc-item {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 6px;
+            padding: 6px 10px;
+            background-color: var(--bg-card-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 5px;
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: all 0.15s ease-in-out;
+            box-sizing: border-box;
+        }
+
+        .toc-item:hover {
+            background-color: #ffffff;
+            border-color: var(--fbi-blue);
+        }
+
+        .toc-item-content {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .toc-item-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 19px;
+            height: 19px;
+            border-radius: 4px;
+            background-color: #e2e8f0;
+            color: var(--fbi-blue);
+            font-size: 10.5px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .toc-item .section-icon {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        .toc-item-title {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.35;
+            transition: color 0.15s ease;
+        }
+
+        .toc-arrow {
+            display: none;
+        }
+
+        .toc-item:hover .toc-arrow {
+            color: #3730a3;
+            transform: translateX(-3px);
+        }
+
+        .toc-item:hover .toc-item-title {
+            color: #3730a3;
+        }
+
+        .section-icon {
+            flex-shrink: 0;
+        }
+
+        .icon-blue {
+            color: var(--color-agent);
+        }
+
+        .icon-navy {
+            color: var(--fbi-blue);
+        }
+
+        .icon-purple {
+            color: var(--color-dea);
+        }
+
+        .icon-rose {
+            color: var(--color-arrest);
+        }
+
+        .icon-amber {
+            color: var(--color-note);
+        }
+
+        .icon-punish {
+            color: var(--color-punish);
+        }
+
+        .icon-emerald {
+            color: var(--color-rank);
+        }
+
+        .icon-teal {
+            color: #0d9488;
+        }
+
+        .icon-cyan {
+            color: var(--color-log);
+        }
+
+        .icon-weed {
+            color: var(--color-weed);
+        }
+
+        /* Subheadings (h3) - Model 6: Framed Box Style */
+        h3 {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #1e40af;
+            font-size: 17.5px;
+            font-weight: 700;
+            margin-top: 22px;
+            margin-bottom: 12px;
+            padding: 5px 14px;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            line-height: 1.5;
+        }
+
+        /* Small Headings (h4) - Model 6: Subtle Tag Box Style */
+        h4 {
+            display: inline-flex;
+            align-items: center;
+            color: #0f172a;
+            font-size: 15.5px;
+            font-weight: 650;
+            margin-top: 18px;
+            margin-bottom: 10px;
+            padding: 3px 10px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 3px;
+            line-height: 1.6;
+        }
+
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+            color: var(--text-main);
+            font-size: 15px;
+            line-height: 1.85;
+        }
+
+        b,
+        strong {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* Line Break (<br>) Spacing */
+        br {
+            display: inline;
+        }
+
+        /* Lists */
+        ul,
+        ol {
+            margin-top: 6px;
+            margin-bottom: 16px;
+            padding-right: 22px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: var(--text-main);
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        ul li::marker {
+            color: #2563eb;
+        }
+
+        ol li::marker {
+            color: #2563eb;
+            font-weight: normal;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 12px 0;
+            border: 1px solid var(--border-medium);
+            border-radius: 6px;
+            overflow: hidden;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        th,
+        td {
+            padding: 6px 12px;
+            text-align: right;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        th {
+            background-color: var(--fbi-blue-soft);
+            color: var(--fbi-blue);
+            border-bottom: 1.5px solid var(--border-medium);
+            font-weight: 700;
+            font-size: 13.5px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        tr:nth-child(odd) td {
+            background-color: #ffffff;
+        }
+
+        td {
+            color: var(--text-main);
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            background-color: #e0e7ff;
+            color: #1e40af;
+            border: 1px solid #c7d2fe;
+            padding: 2px 9px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .command-badge {
+            display: inline-block;
+            background-color: #f8fafc;
+            color: #092e5e;
+            border: 0.5px solid #c7d2fe;
+            padding: 2px 9px;
+            border-radius: 8px;
+        }
+
+        .gold-text {
+            color: #b45309;
+            font-weight: bold;
+        }
+
+        /* Format Template Cards (Clean, professional reporting template, not programmer code) */
+        .log-template-card {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin: 14px 0 20px 0;
+            overflow: hidden;
+        }
+
+        .log-template-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #f1f5f9;
+            padding: 8px 14px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .log-template-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--fbi-blue);
+        }
+
+        .log-template-badge {
+            font-size: 12px;
+            color: #64748b;
+            background: #e2e8f0;
+            padding: 2px 8px;
+            border-radius: 4px;
+            direction: rtl;
+        }
+
+        .log-template-content {
+            padding: 14px 18px;
+            color: #0f172a;
+            background-color: #f8fafc;
+            font-family: Consolas, 'Segoe UI', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            direction: ltr;
+            text-align: left;
+        }
+
+        /* Command / Bind Cards in sec-commands */
+        .cmd-card {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin: 14px 0 18px 0;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        .cmd-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #f1f5f9;
+            padding: 8px 14px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .cmd-card-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--fbi-blue);
+        }
+
+        .cmd-card-badge {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #475569;
+            background: #e2e8f0;
+            padding: 2px 8px;
+            border-radius: 4px;
+            direction: rtl;
+        }
+
+        .cmd-list {
+            display: flex;
+            flex-direction: column;
+            background-color: #f8fafc;
+        }
+
+        .cmd-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 14px;
+            border-bottom: 1px solid #e2e8f0;
+            direction: ltr;
+            text-align: left;
+            transition: background-color 0.15s ease;
+        }
+
+        .cmd-row:last-child {
+            border-bottom: none;
+        }
+
+        .cmd-row:hover {
+            background-color: #f1f5f9;
+        }
+
+        .cmd-text {
+            flex: 1;
+            font-family: Consolas, 'Segoe UI', monospace;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: #092e5e;
+            direction: ltr;
+            text-align: left;
+            user-select: all;
+            word-break: break-all;
+        }
+
+        .cmd-copy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background-color: #ffffff;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 4px 10px;
+            font-family: var(--main-font);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            flex-shrink: 0;
+            direction: rtl;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+
+        .cmd-copy-btn:hover {
+            background-color: #092e5e;
+            color: #ffffff;
+            border-color: #092e5e;
+        }
+
+        .cmd-copy-btn.copied {
+            background-color: #16a34a !important;
+            color: #ffffff !important;
+            border-color: #16a34a !important;
+        }
+
+        /* Footer */
+        .footer-container {
+            width: 100%;
+            margin: 0;
+            background-color: #071b36;
+            color: #ffffff;
+            border-top: 4px solid var(--fbi-blue);
+            padding: 24px 20px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .footer-container strong,
+        .footer-container par2 {
+            color: #ffffff;
+        }
+
+        /* Print optimizations for PDF conversion */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                padding: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .page-container {
+                margin: 0 !important;
+                padding: 14px !important;
+                box-shadow: none !important;
+                border: none !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                background-color: #ffffff !important;
+            }
+
+            .footer-container {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+                border-top: 4px solid var(--fbi-blue) !important;
+                background-color: #071b36 !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .page-break {
+                page-break-before: always !important;
+                break-before: page !important;
+                display: block !important;
+            }
+
+            .rank-card {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                box-shadow: none !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .rank-header,
+            .rank-cars-container,
+            .dept-ribbon,
+            .dept-end-bar,
+            .dept-photo-placeholder,
+            .radio-item,
+            .radio-family-box,
+            .radio-code,
+            th,
+            tr:nth-child(even) td {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .radio-item,
+            .radio-family-box {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            table {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .toc-section {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                background-color: #ffffff !important;
+                border: 2px solid var(--border-light) !important;
+            }
+
+            .toc-item {
+                background-color: #f8fafc !important;
+                border: 1px solid #e2e8f0 !important;
+                text-decoration: none !important;
+                color: #0f172a !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .toc-item * {
+                text-decoration: none !important;
+            }
+
+            h2,
+            h3,
+            h4 {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+
+            .cmd-copy-btn {
+                display: none !important;
+            }
+
+            .cmd-card {
+                box-shadow: none !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .cmd-row {
+                padding: 7px 12px !important;
+            }
+        }
+
+        @media (max-width: 210mm) {
+
+            .page-container,
+            .footer-container {
+                width: 100%;
+                max-width: 100%;
+                border-left: none;
+                border-right: none;
+            }
+        }
+
+        /* Rank Duties Section Inner Styles (PDF-ready, flat, dashed dividers) */
+        #sec-rank-duties>br {
+            display: none;
+        }
+
+        .ranks-container {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-top: 4px;
+        }
+
+        .rank-card {
+            background-color: #ffffff;
+            border: 1px solid var(--border-medium);
+            border-radius: 6px;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .rank-header {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+            padding: 6px 12px;
+            background-color: var(--bg-card-subtle);
+            border-bottom: 1px dashed var(--border-medium);
+        }
+
+        .rank-title {
+            font-size: 17.5px;
+            font-weight: auto;
+            color: var(--text-heading);
+            direction: ltr;
+            unicode-bidi: isolate;
+            line-height: 1.3;
+        }
+
+        .rank-desc {
+            margin: 0;
+            padding: 8px 12px;
+            font-size: 13px;
+            color: var(--text-main);
+            text-align: justify;
+            line-height: 1.65;
+            background-color: #ffffff;
+        }
+
+        .rank-cars-container {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 6px 12px;
+            background-color: var(--bg-card-subtle);
+            border-top: 1px dashed var(--border-medium);
+        }
+
+        .rank-cars-label {
+            font-size: 11.5px;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding-left: 10px;
+            margin-left: 2px;
+            border-left: 1.5px dashed var(--border-medium);
+            align-self: stretch;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .rank-car-img {
+            height: 44px;
+            width: auto;
+            max-width: 96px;
+            object-fit: contain;
+            background-color: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 4px;
+            padding: 2px 4px;
+        }
+
+        .rank-icon-svg {
+            width: 28px;
+            height: 28px;
+            padding: 3px;
+            background-color: #ffffff;
+            border: 1px dashed var(--border-medium);
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+
+        /* Radio Codes Section */
+        .radio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .radio-family-box {
+            grid-column: 1 / -1;
+            padding: 6px;
+            border-radius: 6px;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .radio-family-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background-color: var(--bg-card-subtle);
+            border: 1px solid var(--border-medium);
+            border-radius: 6px;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .radio-code {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 72px;
+            padding: 3px 8px;
+            background-color: #ffffff;
+            color: var(--fbi-blue);
+            border: 1px solid var(--border-medium);
+            border-radius: 4px;
+            font-family: Consolas, 'RubikLatin', monospace;
+            font-size: 13px;
+            font-weight: 700;
+            direction: ltr;
+            unicode-bidi: isolate;
+            flex-shrink: 0;
+        }
+
+        .radio-meaning {
+            flex: 1;
+            font-size: 13.5px;
+            color: var(--text-main);
+            line-height: 1.55;
+        }
+
+        /* 10-1 Distinguished Card */
+        .radio-item-priority {
+            grid-column: 1 / -1;
+            background-color: #f4f7fc;
+            border: 1px solid #93c5fd;
+            padding: 11px 16px;
+            gap: 12px;
+        }
+
+        .radio-item-priority .radio-code {
+            background-color: #ffffff;
+            color: var(--fbi-blue);
+            border: 1px solid #60a5fa;
+            min-width: 84px;
+            padding: 4px 10px;
+            font-size: 14.5px;
+        }
+
+        .radio-item-priority .radio-meaning {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        /* Family 1: 10-2, 10-20, 10-52, 10-70 (Tactical Navy-Steel) */
+        .fam-support {
+            background-color: #f2f5f9;
+            border: 1px solid #47607d;
+        }
+
+        .fam-support .radio-item {
+            background-color: #ffffff;
+            border: 1px solid #c6d3e1;
+        }
+
+        .fam-support .radio-code {
+            background-color: #ffffff;
+            color: #1e3654;
+            border: 1px solid #3a577a;
+        }
+
+        .fam-support .radio-meaning {
+            color: #0f172a;
+        }
+
+        /* Family 2: 10-4, 10-5 (Military Olive) */
+        .fam-reply {
+            background-color: #f4f6f4;
+            border: 1px solid #5b6e59;
+        }
+
+        .fam-reply .radio-item {
+            background-color: #ffffff;
+            border: 1px solid #cfd9ce;
+        }
+
+        .fam-reply .radio-code {
+            background-color: #ffffff;
+            color: #2f422d;
+            border: 1px solid #51664f;
+        }
+
+        .fam-reply .radio-meaning {
+            color: #1a2419;
+        }
+
+        /* Family 3: 10-10, 10-11, 10-12, 10-90 (Tactical Maroon) */
+        .fam-rob {
+            background-color: #f8f3f4;
+            border: 1px solid #854d55;
+        }
+
+        .fam-rob .radio-item {
+            background-color: #ffffff;
+            border: 1px solid #e2c9cd;
+        }
+
+        .fam-rob .radio-code {
+            background-color: #ffffff;
+            color: #5e232c;
+            border: 1px solid #82444d;
+        }
+
+        .fam-rob .radio-meaning {
+            color: #270e12;
+        }
+
+        /* Family 4: 10-14, 10-17 (Military Slate-Gray) */
+        .fam-perm {
+            background-color: #f3f4f6;
+            border: 1px solid #6b7280;
+        }
+
+        .fam-perm .radio-item {
+            background-color: #ffffff;
+            border: 1px solid #d1d5db;
+        }
+
+        .fam-perm .radio-code {
+            background-color: #ffffff;
+            color: #374151;
+            border: 1px solid #6b7280;
+        }
+
+        .fam-perm .radio-meaning {
+            color: #1f2937;
+        }
+
+        @media (max-width: 960px) {
+            .app-shell {
+                grid-template-columns: 1fr;
+                padding: 0 12px;
+                margin: 14px auto 24px auto;
+                gap: 14px;
+            }
+
+            .mobile-menu-btn {
+                display: inline-flex;
+            }
+
+            .mobile-nav-bar {
+                display: flex;
+            }
+
+            .side-nav {
+                display: none;
+                position: fixed;
+                top: 0;
+                right: 0;
+                left: 0;
+                bottom: 0;
+                z-index: 100;
+                border-radius: 0;
+                border: none;
+                overflow-y: auto;
+                padding: 18px 16px;
+            }
+
+            .side-nav.open {
+                display: block;
+            }
+
+            .side-nav-close {
+                display: inline-block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .site-header-inner {
+                padding: 12px 14px;
+            }
+
+            .site-header h1 {
+                font-size: 18.5px;
+            }
+
+            .site-header p.subtitle {
+                font-size: 12.5px;
+            }
+
+            section {
+                padding: 16px 14px;
+                margin-bottom: 14px;
+            }
+
+            .section-pager {
+                padding: 10px 12px;
+                flex-wrap: wrap;
+            }
+
+            .pager-btn {
+                padding: 7px 10px;
+                font-size: 12px;
+            }
+
+            .dept-section {
+                padding: 0;
+            }
+
+            .dept-body {
+                padding: 16px;
+            }
+
+            .dept-ribbon,
+            .dept-end-bar {
+                padding: 5px 14px;
+            }
+
+            .dept-photo-placeholder {
+                height: 165px;
+            }
+
+            .toc-grid,
+            .radio-grid,
+            .radio-family-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .toc-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .toc-header-badge {
+                margin-right: 0;
+            }
+
+            h2 {
+                font-size: 19px;
+                padding: 9px 12px;
+                gap: 10px;
+                margin-bottom: 14px;
+            }
+
+            h2 .section-icon {
+                width: 21px;
+                height: 21px;
+            }
+
+            th,
+            td {
+                padding: 6px 10px;
+            }
+
+            .footer-container {
+                padding: 24px 16px;
+            }
+
+            .rank-cars-label {
+                flex-basis: 100%;
+                border-left: none;
+                border-bottom: 1px dashed var(--border-medium);
+                padding-left: 0;
+                padding-bottom: 6px;
+                margin-left: 0;
+                margin-bottom: 2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="site-header-inner">
+            <div class="header-top-bar">
+                <div class="header-badge-group">
+                    <span class="header-pill pill-red">سرور xmta.ir</span>
+                    <span class="header-pill pill-blue">سند رسمی فدرال</span>
+                    <span class="header-pill pill-green">لازم الاجرا</span>
+                </div>
+                <div class="header-version">Version: 1405-09-25</div>
+            </div>
+
+            <div class="header-main-row">
+                <div class="header-brand">
+                    <!-- Simple Clean Federal Shield SVG -->
+                    <svg class="header-logo" viewBox="0 0 52 62" width="44" height="52" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M26 2L6 10.5v19.5c0 17.5 20 30 20 30s20-12.5 20-30V10.5L26 2z" fill="#092e5e"
+                            stroke="#061f3f" stroke-width="1.5" />
+                        <polygon points="26,14 28.5,21.5 36,21.5 30,26 32.5,33.5 26,29 19.5,33.5 22,26 16,21.5 23.5,21.5"
+                            fill="#ffffff" />
+                        <text x="26" y="46" font-family="'MyCustomFont', sans-serif" font-size="8.5" font-weight="900"
+                            fill="#ffffff" text-anchor="middle" letter-spacing="1">F.B.I</text>
+                    </svg>
+
+                    <div class="header-titles">
+                        <h1>آموزش‌ها و قوانین فکشن فدرال</h1>
+                        <p class="subtitle">دستورالعمل‌های ارگان، پروتکل‌های عملیاتی و قوانین اجرایی دپارتمان‌های DEA و
+                            Agent</p>
+                    </div>
+                </div>
+
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false"
+                    aria-controls="sideNav" onclick="toggleMobileMenu()">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                    <span>فهرست</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Sticky Horizontal Navigation Bar -->
+    <nav class="mobile-nav-bar" aria-label="ناوبری سریع بخش‌ها">
+        <button type="button" class="mobile-nav-pill active" data-target="recruitment"
+            onclick="switchTab('recruitment')">
+            <svg class="section-icon icon-blue" viewBox="0 0 24 24" width="15" height="15" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>عضویت در فکشن</span>
+        </button>
+
+        <button type="button" class="mobile-nav-pill" data-target="base-rules" onclick="switchTab('base-rules')">
+            <svg class="section-icon icon-rose" viewBox="0 0 24 24" width="15" height="15" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L4 5.8v5.5c0 4.6 3.4 9 8 10.2 4.6-1.2 8-5.6 8-10.2V5.8L12 2z" />
+                <path d="M9 11.5l2 2 4-4" />
+            </svg>
+            <span>قوانین پایه</span>
+        </button>
+
+        <button type="button" class="mobile-nav-pill" data-target="agent-training"
+            onclick="switchTab('agent-training')">
+            <svg class="section-icon icon-navy" viewBox="0 0 100 100" width="15" height="15" fill="currentColor">
+                <path fill-rule="evenodd"
+                    d="M 93 0 L 80 10 L 79 8 L 72 1 L 67 2 L 66 4 L 66 16 L 56 25 L 44 27 L 25 43 L 25 51 L 21 55 L 19 63 L 13 70 L 6 75 L 0 81 L 0 85 L 13 99 L 16 99 L 19 96 L 31 71 L 34 71 L 34 73 L 36 76 L 36 78 L 39 84 L 39 86 L 41 89 L 41 91 L 43 93 L 46 93 L 55 85 L 54 79 L 48 68 L 52 64 L 54 56 L 57 59 L 63 63 L 76 68 L 81 69 L 93 69 L 95 67 L 95 54 L 93 52 L 85 52 L 80 51 L 71 47 L 69 45 L 67 45 L 54 55 L 50 59 L 49 62 L 47 64 L 45 60 L 45 58 L 50 53 L 76 32 L 79 29 L 79 24 L 98 7 L 98 5 Z M 71 4 L 77 11 L 76 14 L 72 17 L 69 14 Z" />
+            </svg>
+            <span>آموزش Agent</span>
+        </button>
+
+        <button type="button" class="mobile-nav-pill" data-target="dea-training" onclick="switchTab('dea-training')">
+            <svg class="section-icon icon-navy" viewBox="0 0 100 100" width="15" height="15" fill="currentColor">
+                <path
+                    d="M 88 9 L 84 8 L 81 11 L 76 13 L 74 15 L 72 16 L 70 16 L 63 20 L 61 20 L 55 23 L 51 28 L 50 30 L 50 32 L 48 35 L 46 31 L 44 29 L 40 27 L 34 28 L 24 23 L 23 26 L 26 31 L 27 34 L 26 39 L 28 44 L 32 47 L 32 50 L 30 50 L 28 51 L 22 57 L 20 61 L 20 63 L 16 70 L 16 72 L 15 74 L 13 76 L 11 81 L 8 84 L 9 88 L 13 90 L 19 90 L 22 86 L 22 80 L 23 78 L 27 78 L 28 88 L 33 88 L 37 86 L 38 84 L 37 75 L 38 70 L 41 71 L 43 76 L 43 80 L 48 79 L 53 75 L 44 67 L 44 65 L 47 63 L 57 72 L 60 81 L 61 86 L 63 90 L 65 92 L 67 93 L 70 93 L 72 92 L 75 89 L 82 90 L 84 89 L 88 85 L 89 83 L 89 78 L 88 76 L 91 73 L 91 66 L 89 64 L 87 64 L 84 62 L 82 62 L 73 59 L 69 57 L 68 54 L 63 50 L 62 47 L 65 45 L 70 50 L 73 54 L 77 51 L 79 48 L 79 43 L 75 43 L 72 42 L 70 40 L 71 37 L 84 38 L 86 37 L 88 33 L 87 27 L 79 28 L 77 26 L 78 23 L 83 23 L 87 22 L 90 20 L 90 13 Z" />
+            </svg>
+            <span>آموزش DEA</span>
+        </button>
+
+        <button type="button" class="mobile-nav-pill" data-target="rank-system" onclick="switchTab('rank-system')">
+            <svg class="section-icon icon-emerald" viewBox="0 0 24 24" width="15" height="15" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9l6-5 6 5M6 14l6-5 6 5M6 19l6-5 6 5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>تغییر رنک و انضباط</span>
+        </button>
+
+        <button type="button" class="mobile-nav-pill" data-target="rank-duties" onclick="switchTab('rank-duties')">
+            <svg class="section-icon icon-purple" viewBox="0 0 24 24" width="15" height="15" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path
+                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <span>وظایف رنک‌ها</span>
+        </button>
+
+        <button type="button" class="mobile-nav-pill" data-target="other-rp" onclick="switchTab('other-rp')">
+            <svg class="section-icon icon-punish" viewBox="0 0 24 24" width="15" height="15" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7" />
+            </svg>
+            <span>سایر آرپی‌ها</span>
+        </button>
+
+        <button type="button" class="mobile-nav-pill" data-target="commands" onclick="switchTab('commands')">
+            <svg class="section-icon icon-navy" viewBox="0 0 24 24" width="15" height="15" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="4 17 10 11 4 5" />
+                <line x1="12" y1="19" x2="20" y2="19" />
+            </svg>
+            <span>دستورات و کامندها</span>
+        </button>
+
+        <button type="button" class="mobile-nav-pill" data-target="radio-codes" onclick="switchTab('radio-codes')">
+            <svg class="section-icon icon-rose" viewBox="0 0 24 24" width="15" height="15" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="7" y="8" width="10" height="13.5" rx="2" />
+                <line x1="10" y1="8" x2="10" y2="2.5" />
+                <line x1="15" y1="8" x2="15" y2="5.5" />
+                <path d="M7 11.5H5.5v3H7" />
+            </svg>
+            <span>کدهای رادیویی</span>
+        </button>
+    </nav>
+
+    <div class="app-shell">
+        <!-- Desktop Sidebar & Mobile Drawer Navigation -->
+        <aside class="side-nav" id="sideNav" aria-label="فهرست بخش‌های آموزش">
+            <div class="side-nav-header">
+                <span>بخش‌های سند فدرال</span>
+                <button type="button" class="side-nav-close" onclick="closeMobileMenu()">بستن ✕</button>
+            </div>
+            <div class="side-nav-list">
+                <button type="button" class="nav-btn active" data-target="recruitment" onclick="switchTab('recruitment')">
+                    <span class="nav-btn-num">01</span>
+                    <svg class="section-icon icon-blue" viewBox="0 0 24 24" width="17" height="17" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                    <span class="nav-btn-label">مراحل عضویت در فکشن</span>
+                </button>
+
+                <button type="button" class="nav-btn" data-target="base-rules" onclick="switchTab('base-rules')">
+                    <span class="nav-btn-num">02</span>
+                    <svg class="section-icon icon-rose" viewBox="0 0 24 24" width="17" height="17" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L4 5.8v5.5c0 4.6 3.4 9 8 10.2 4.6-1.2 8-5.6 8-10.2V5.8L12 2z" />
+                        <path d="M9 11.5l2 2 4-4" />
+                    </svg>
+                    <span class="nav-btn-label">قوانین پایه فدرال و بازداشت</span>
+                </button>
+
+                <button type="button" class="nav-btn" data-target="agent-training"
+                    onclick="switchTab('agent-training')">
+                    <span class="nav-btn-num">03</span>
+                    <svg class="section-icon icon-navy" viewBox="0 0 100 100" width="17" height="17" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M 93 0 L 80 10 L 79 8 L 72 1 L 67 2 L 66 4 L 66 16 L 56 25 L 44 27 L 25 43 L 25 51 L 21 55 L 19 63 L 13 70 L 6 75 L 0 81 L 0 85 L 13 99 L 16 99 L 19 96 L 31 71 L 34 71 L 34 73 L 36 76 L 36 78 L 39 84 L 39 86 L 41 89 L 41 91 L 43 93 L 46 93 L 55 85 L 54 79 L 48 68 L 52 64 L 54 56 L 57 59 L 63 63 L 76 68 L 81 69 L 93 69 L 95 67 L 95 54 L 93 52 L 85 52 L 80 51 L 71 47 L 69 45 L 67 45 L 54 55 L 50 59 L 49 62 L 47 64 L 45 60 L 45 58 L 50 53 L 76 32 L 79 29 L 79 24 L 98 7 L 98 5 Z M 71 4 L 77 11 L 76 14 L 72 17 L 69 14 Z" />
+                    </svg>
+                    <span class="nav-btn-label">آموزش بخش Agent</span>
+                </button>
+
+                <button type="button" class="nav-btn" data-target="dea-training" onclick="switchTab('dea-training')">
+                    <span class="nav-btn-num">04</span>
+                    <svg class="section-icon icon-navy" viewBox="0 0 100 100" width="17" height="17" fill="currentColor">
+                        <path
+                            d="M 88 9 L 84 8 L 81 11 L 76 13 L 74 15 L 72 16 L 70 16 L 63 20 L 61 20 L 55 23 L 51 28 L 50 30 L 50 32 L 48 35 L 46 31 L 44 29 L 40 27 L 34 28 L 24 23 L 23 26 L 26 31 L 27 34 L 26 39 L 28 44 L 32 47 L 32 50 L 30 50 L 28 51 L 22 57 L 20 61 L 20 63 L 16 70 L 16 72 L 15 74 L 13 76 L 11 81 L 8 84 L 9 88 L 13 90 L 19 90 L 22 86 L 22 80 L 23 78 L 27 78 L 28 88 L 33 88 L 37 86 L 38 84 L 37 75 L 38 70 L 41 71 L 43 76 L 43 80 L 48 79 L 53 75 L 44 67 L 44 65 L 47 63 L 57 72 L 60 81 L 61 86 L 63 90 L 65 92 L 67 93 L 70 93 L 72 92 L 75 89 L 82 90 L 84 89 L 88 85 L 89 83 L 89 78 L 88 76 L 91 73 L 91 66 L 89 64 L 87 64 L 84 62 L 82 62 L 73 59 L 69 57 L 68 54 L 63 50 L 62 47 L 65 45 L 70 50 L 73 54 L 77 51 L 79 48 L 79 43 L 75 43 L 72 42 L 70 40 L 71 37 L 84 38 L 86 37 L 88 33 L 87 27 L 79 28 L 77 26 L 78 23 L 83 23 L 87 22 L 90 20 L 90 13 Z" />
+                    </svg>
+                    <span class="nav-btn-label">آموزش بخش DEA</span>
+                </button>
+
+                <button type="button" class="nav-btn" data-target="rank-system" onclick="switchTab('rank-system')">
+                    <span class="nav-btn-num">05</span>
+                    <svg class="section-icon icon-emerald" viewBox="0 0 24 24" width="17" height="17" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 9l6-5 6 5M6 14l6-5 6 5M6 19l6-5 6 5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span class="nav-btn-label">سیستم تغییر رنک و سطوح انضباطی</span>
+                </button>
+
+                <button type="button" class="nav-btn" data-target="rank-duties" onclick="switchTab('rank-duties')">
+                    <span class="nav-btn-num">06</span>
+                    <svg class="section-icon icon-purple" viewBox="0 0 24 24" width="17" height="17" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                    <span class="nav-btn-label">وظایف و دسترسی‌های هر رنک</span>
+                </button>
+
+                <button type="button" class="nav-btn" data-target="other-rp" onclick="switchTab('other-rp')">
+                    <span class="nav-btn-num">07</span>
+                    <svg class="section-icon icon-punish" viewBox="0 0 24 24" width="17" height="17" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7" />
+                    </svg>
+                    <span class="nav-btn-label">سایر آرپی‌های فکشن</span>
+                </button>
+
+                <button type="button" class="nav-btn" data-target="commands" onclick="switchTab('commands')">
+                    <span class="nav-btn-num">08</span>
+                    <svg class="section-icon icon-navy" viewBox="0 0 24 24" width="17" height="17" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="4 17 10 11 4 5" />
+                        <line x1="12" y1="19" x2="20" y2="19" />
+                    </svg>
+                    <span class="nav-btn-label">لیست دستورات و کامندها</span>
+                </button>
+
+                <button type="button" class="nav-btn" data-target="radio-codes" onclick="switchTab('radio-codes')">
+                    <span class="nav-btn-num">09</span>
+                    <svg class="section-icon icon-rose" viewBox="0 0 24 24" width="17" height="17" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="7" y="8" width="10" height="13.5" rx="2" />
+                        <line x1="10" y1="8" x2="10" y2="2.5" />
+                        <line x1="15" y1="8" x2="15" y2="5.5" />
+                        <path d="M7 11.5H5.5v3H7" />
+                    </svg>
+                    <span class="nav-btn-label">کد های رادیویی</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content" id="mainContent">
+            <div class="tab-panel active" id="tab-recruitment" data-tab="recruitment"
+                data-title="مراحل عضویت در فکشن">
+                <section>
+                    <p>فکشن <span class="badge">F.B.I</span> به دو بخش <b>DEA</b> و <b>Agent</b> تقسیم می
+                        شود.</p>
+                    <ul>
+                        <li><strong>بخش Agent:</strong> وظیفه اعزام شدن به راب و عملیات های میدانی گسترده است.</li>
+                        <li><strong>بخش DEA:</strong> وظیفه دستگیری افراد تحت تعقیب (Wanted) و همچنین دستگیری افرادی که
+                            مواد،
+                            وسایل و گان های غیر مجاز معامله می کنند.</li>
+                    </ul>
+                </section>
+
+                <section id="sec-recruitment">
+            <h2 style="border-top: 6px solid var(--color-agent);" id="heading-recruitment">
+                <svg class="section-icon icon-blue" viewBox="0 0 24 24" width="22" height="22" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                مراحل عضویت در فکشن
+            </h2>
+            <p>در ابتدا، برای عضویت در فکشن باید شرایط زیر را داشته باشید:</p>
+            <ul>
+                <li>Reputation +40</li>
+                <li>Play Time +25</li>
+                <li>سن OOC +14</li>
+                <li>تسلط کامل بر قوانین پایه RP</li>
+                <li>داشتن TeamSpeak و میکروفون جهت برقراری ارتباط صوتی</li>
+            </ul>
+            <p>پس از داشتن شرایط فوق، از شما تست ورودی قوانین RP گرفته می شود. قوانین مربوط به RP را می توانید از سایت
+                xmta.ir، در بخش قوانین، مطالعه کنید.</p>
+            <p>پس از قبولی در تست RP، می توانید بخش مورد نظر خود را انتخاب کنید:</p>
+            <ul>
+                <li>DEA</li>
+                <li>Agent</li>
+            </ul>
+            <p>در مرحله بعد، باید آموزش های مربوط به بخش انتخابی خود را به طور کامل مطالعه و یاد بگیرید.</p>
+
+            <h3>
+                <svg class="section-icon icon-blue" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4" />
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+                تست‌های ورودی بخش‌ها
+            </h3>
+            <ul>
+                <li><strong>بخش Agent:</strong> آموزش‌های مربوط به Agent در همین PDF قابل مشاهده می‌باشد. تست ورود به
+                    این بخش شامل موارد زیر است:
+                    <ol>
+                        <li>قوانین پایه فدرال</li>
+                        <li>قوانین Agent</li>
+                        <li>تست Aim</li>
+                    </ol>
+                </li>
+                <li><strong>بخش DEA:</strong> آموزش‌های مربوط به DEA نیز در همین PDF قابل مشاهده می‌باشد. تست ورود به
+                    این بخش شامل موارد زیر است:
+                    <ol>
+                        <li>قوانین پایه فدرال</li>
+                        <li>قوانین DEA</li>
+                        <li>آموزش بازداشت و مقدار مجازات</li>
+                    </ol>
+                </li>
+            </ul>
+        </section>
+            </div>
+
+            <div class="tab-panel" id="tab-base-rules" data-tab="base-rules" data-title="قوانین پایه فدرال">
+        <section id="sec-base-rules">
+            <h2 style="border-top: 6px solid var(--color-arrest);" id="heading-base-rules">
+                <!-- Fully contained shield icon with plenty of clearance - no cutoff -->
+                <svg class="section-icon icon-rose" viewBox="0 0 24 24" width="22" height="22" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L4 5.8v5.5c0 4.6 3.4 9 8 10.2 4.6-1.2 8-5.6 8-10.2V5.8L12 2z" />
+                    <path d="M9 11.5l2 2 4-4" />
+                </svg>
+                قوانین پایه فدرال
+            </h2>
+            <ol>
+                <li>عضویت در F.B.I به این معناست که شما به قوانین سرور و فکشن کاملا مسلط هستید.</li>
+                <li>تمامی افراد موظف هستند در زمان دیوتی در تیم‌اسپیک حضور داشته باشند.</li>
+                <li>تمامی افراد باید به صحبت‌ها و دستورات HIGH RANK توجه کافی داشته باشند.</li>
+                <li>فقط افراد HIGH RANK حق صحبت کردن در چت Y را دارند. بقیه افراد در صورت نیاز به چت Y باید از قبل اجازه
+                    بگیرند. در صورت اشتباه تایپی در این چت، 10.6 اعلام کنید.</li>
+                <li>هیچ یک از اعضای فکشن حق دخالت در امور بخش های دیگر را ندارند.</li>
+                <li>احترام به تمامی اعضای فکشن و سایر شهروندان، یکی از اصول اساسی فدرال است. هرگونه رفتار ناشایست اکیدا
+                    ممنوع می‌باشد.</li>
+                <li>در صورت اعلام 10.1 بخش مربوطه، تمامی افراد همان بخش موظف هستند به صورت منظم در این جلسه حضور داشته
+                    باشند.</li>
+                <li>آف‌دیوتی در ساعات کاری بدون اعلام 10.35 ممنوع می‌باشد. برای درخواست مرخصی، ابتدا باید 10.35 اعلام
+                    شود و تنها در صورت تأیید، اجازه آف‌دیوتی خواهید داشت.</li>
+                <li>برای برداشتن وسایل نقلیه فکشن، حتماً به رنک‌های مجاز برای استفاده از آن وسیله توجه کنید. این مورد
+                    برای هر وسیله نقلیه، با دریافت Description آن (از طریق دکمه Alt) قابل مشاهده است.</li>
+                <li>استفاده از اموال و امکانات فکشن برای مقاصد شخصی اکیدا ممنوع می باشد. همچنین در حالت دیوتی فقط و فقط
+                    از امکانات و سلاح های فکشن استفاده کنید.</li>
+                <li>ایجاد بی‌نظمی در استیشن ممنوع است. برای مثال، پارک کردن ماشین شخصی در پارکینگ فکشن، بی نظمی محسوب
+                    می‌شود.</li>
+                <li>اشتراک‌گذاری فایل‌ها و اطلاعات فکشن با سایر فکشن‌ها، بدون کسب اجازه، اکیدا ممنوع می باشد.</li>
+                <li>ترک کردن RP بدون داشتن دلیل موجه ممنوع می باشد. تمامی افراد موظف هستند تا پایان RP در آن حضور داشته
+                    و وظیفه خود را به طور کامل انجام دهند.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h3 class="section-sub-header">
+                <svg class="section-icon icon-rose" viewBox="0 0 24 24" width="22" height="22" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="7" cy="14" r="4" />
+                    <circle cx="17" cy="14" r="4" />
+                    <path d="M7 10V8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" />
+                    <path d="M10 14h4" stroke-dasharray="1 1" />
+                </svg>
+                قوانین بازداشت
+            </h3>
+            <ol>
+                <li>برای زندانی کردن مجرمان، فقط یک نفر باید فرم زندانی را تکمیل کند. سایر افراد باید برای حفظ نظم
+                    بازداشتگاه، خارج از آن منتظر بمانند.</li>
+                <li>در صورت همکاری مجرم در روند بازداشت و بازجویی، می توانید در مجازات زندان او تخفیف در نظر بگیرید.
+                    میزان این تخفیف حداکثر ۳ دقیقه می‌باشد.</li>
+            </ol>
+            <table>
+                <thead>
+                    <tr>
+                        <th>جرم / سطح وانتد</th>
+                        <th>مقدار مجازات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>فروش مواد</td>
+                        <td>۶ دقیقه</td>
+                    </tr>
+                    <tr>
+                        <td>فروش سلاح غیر مجاز</td>
+                        <td>۸ دقیقه</td>
+                    </tr>
+                    <tr>
+                        <td>دزدی و راب</td>
+                        <td>تحویل به فکشن Army</td>
+                    </tr>
+                    <tr>
+                        <td>وانتد ۱ و ۲</td>
+                        <td>۵ دقیقه</td>
+                    </tr>
+                    <tr>
+                        <td>وانتد ۳ و ۴</td>
+                        <td>۱۰ دقیقه</td>
+                    </tr>
+                    <tr>
+                        <td>وانتد ۵ و ۶</td>
+                        <td>۱۵ دقیقه</td>
+                    </tr>
+                    <tr>
+                        <td>مزاحمت و بی احترامی به فدرال</td>
+                        <td>۸ دقیقه</td>
+                    </tr>
+                    <tr>
+                        <td>دخالت در روند دستگیری و کار مامور فدرال</td>
+                        <td>۸ دقیقه</td>
+                    </tr>
+                    <tr>
+                        <td>بی نظمی در استیشن</td>
+                        <td>۵ دقیقه</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+            </div>
+
+            <div class="tab-panel" id="tab-agent-training" data-tab="agent-training" data-title="آموزش بخش Agent">
+        <section id="sec-agent-training" class="dept-section dept-agent">
+            <div class="dept-ribbon">
+                <span>دپارتمان Agent ›› آموزش، قوانین و نکات</span>
+                <span style="direction: ltr;">F.B.I AGENT</span>
+            </div>
+            <div class="dept-body">
+                <h2 style="border-top: 6px solid var(--fbi-blue-light);" id="heading-agent-training">
+                    <svg class="section-icon icon-navy" viewBox="0 0 100 100" width="22" height="22"
+                        fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M 93 0 L 80 10 L 79 8 L 72 1 L 67 2 L 66 4 L 66 16 L 56 25 L 44 27 L 25 43 L 25 51 L 21 55 L 19 63 L 13 70 L 6 75 L 0 81 L 0 85 L 13 99 L 16 99 L 19 96 L 31 71 L 34 71 L 34 73 L 36 76 L 36 78 L 39 84 L 39 86 L 41 89 L 41 91 L 43 93 L 46 93 L 55 85 L 54 79 L 48 68 L 52 64 L 54 56 L 57 59 L 63 63 L 76 68 L 81 69 L 93 69 L 95 67 L 95 54 L 93 52 L 85 52 L 80 51 L 71 47 L 69 45 L 67 45 L 54 55 L 50 59 L 49 62 L 47 64 L 45 60 L 45 58 L 50 53 L 76 32 L 79 29 L 79 24 L 98 7 L 98 5 Z M 71 4 L 77 11 L 76 14 L 72 17 L 69 14 Z" />
+                    </svg>
+                    آموزش بخش Agent
+                </h2>
+                <p>بخش Agent یکی از بخش‌های مهم مجموعه محسوب می‌شود و حدود ۹۰ درصد RPهای مربوط به این بخش، مرتبط با
+                    رابری
+                    (Robbery) است. نیروهای Agent وظیفه دارند در مواقع نیاز به راب ها یا محل های مختلف اعزام شوند.</p>
+                <ul>
+                    <li>محل 10.1 برای Agent در <strong>پارکینگ فکشن</strong> می باشد.</li>
+                    <li>مأموران Agent حق دخالت در RP های بخش DEA را ندارند.</li>
+                </ul>
+
+                <figure class="dept-photo-frame">
+                    <img class="dept-photo-img" loading="lazy" decoding="async" src="./agent_team.jpeg"
+                        alt="تیم عملیاتی بخش Agent">
+                    <figcaption class="dept-photo-caption">تیم عملیاتی بخش Agent</figcaption>
+                </figure>
+
+                <h4>قوانین پایه رابری</h4>
+                <ol>
+                    <li>استفاده از قرص درون راب ممنوع می باشد.</li>
+                    <li>امکان زدن تیرخلاص در راب وجود ندارد.</li>
+                    <li>پس از رسیدن مأموران فدرال به محل راب، می‌بایست عبارت «F.B.I در محل» اعلام شود.</li>
+                </ol>
+
+                <h3>
+                    <svg class="section-icon icon-rose" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 18v-6a5 5 0 1 1 10 0v6" />
+                        <path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.2" y1="4.2" x2="5.6" y2="5.6" />
+                        <line x1="19.8" y1="4.2" x2="18.4" y2="5.6" />
+                        <line x1="12" y1="12" x2="12" y2="18" />
+                    </svg>
+                    آموزش نحوه شروع و به اتمام رساندن آرپی رابری
+                </h3>
+                <p>زمانی که یک دزدی یا راب توسط گنگ انجام می شود، هشدار آن برای اعضای فکشن ارسال خواهد شد.</p>
+                <p>رنک <strong>Agent Management</strong> موظف است 10.1 را برای نیروهای Agent اعلام کند. نیروهای Agent در
+                    10.1 حاضر شده و چند مأمور برای اعزام به راب انتخاب می شوند. همچنین تیم بک‌آپ نیز باید در صورت نیاز،
+                    آماده اعزام باشد.</p>
+                <p>برای حضور در رابری، حتما از سلاح های مناسب مانند M4 و جلیقه ضدگلوله استفاده کنید. پس از رسیدن به محل
+                    راب،
+                    باید احتمال حضور جوینر را جدی بگیرید. ابتدا از طریق بایند یا به صورت دستی، در مگافون حضور F.B.I را
+                    اعلام کنید.</p>
+                <p>در تمامی رابری ها، همواره با های‌رنک مسئول همان راب و بقیه هم تیمی ها، از طریق TeamSpeak یا بی‌سیم،
+                    در
+                    ارتباط و هماهنگی باشید. تمامی موارد از جمله جاگیری، پوشش مناسب، نحوه پیشروی و راش همزمان به داخل راب
+                    باید از قبل هماهنگ شده و با دستور های‌رنک انجام شود. هیچ عضوی نباید بدون هماهنگی اقدام به راش یا
+                    تغییر
+                    موقعیت کند.</p>
+                <p>در صورتی که فردی مشکوک و دارای ماسک در نزدیکی راب مشاهده شود، مجاز به کشتن او بدون اخطار هستید؛ اما
+                    برای
+                    افراد داخل راب همچنان حکم تیر صادر نشده است.</p>
+
+                <h4>شرایط مذاکره</h4>
+                <ul>
+                    <li><strong>مذاکره قانونی:</strong> در این حالت، رابرها باید یکی‌یکی، بدون ماسک و با بالا گرفتن
+                        دست‌های
+                        خود از
+                        محل راب بیرون بیایند، دستبند بخورند و سپس Clear شوند. افراد رابر پول کثیف و اموال غیرقانونی خود
+                        را
+                        تحویل داده و در مجازات
+                        آن ها تخفیف داده می شود.</li>
+
+                    <li>در صورت عدم همکاری رابر برای مذاکره، خود را برای درگیری مسلحانه آماده کنید.</li>
+                </ul>
+                <h4>شرایط صدور حکم تیر</h4>
+                <ol>
+                    <li>اگر زمان راب به پایان برسد و مذاکره‌ای صورت نگیرد، فدرال ابتدا ۳ اخطار از طریق مگافون اعلام
+                        می‌کند
+                        (هر ۵ ثانیه یک اخطار). پس از آن، حکم تیر صادر خواهد شد.</li>
+                    <li>در صورتی که رابر فرار کند یا با ماسک از محل خارج شود، حکم تیر صادر می شود.</li>
+                    <li>در صورتی که رابر اقدام به تیراندازی کند، حکم تیر صادر می شود.</li>
+                </ol>
+                <h4>تیم پشتیبانی (بک‌آپ)</h4>
+                <p>در صورتی که زنگ راب به پایان برسد و رابری همچنان در جریان باشد،
+                    <b>تیم
+                        بک‌آپ</b> موظف است جهت پشتیبانی و کمک به تیم تیم حاضر در صحنه، به محل راب اعزام شود.
+                </p>
+
+                <h4>اقدامات پس از پایان راب</h4>
+                <p>در صورتی که F.B.I برنده راب شود، رابرها را دستبند بزنید. وظیفه Clear کردن رابرها بر عهده های‌رنک راب
+                    است
+                    و وی موظف است رابرها را Clear کرده و پول را بین تیم اعزام‌شده تقسیم کند.</p>
+                <p>سپس برای هر رابر دستبندخورده، تعداد وانتدهای او را بررسی کنید. در صورت داشتن وانتد، رابر را به
+                    بازداشتگاه
+                    داخلی استیشن منتقل کرده و به مأمور DEA تحویل دهید. سایر رابرهایی که وانتد ندارند را با کد 10.90 به
+                    Army
+                    گزارش دهید تا مجازات شوند. در صورتی که Army تا ۱۰ دقیقه به محل نرسید، می توانید رابر را آزاد کنید.
+                </p>
+                <p>در صورتی که تیم F.B.I در راب شکست بخورد High Rank تیم راب موظف به بردن افراد تیم راب به زمین تمرین به
+                    منظور تقویت ایم و هماهنگی تیم است حداکثر ۲۰ دقیقه است.</p>
+
+                <h3>
+                    <svg class="section-icon icon-blue" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="7" width="20" height="14" rx="2" />
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    </svg>
+                    انواع رابری های مربوط به F.B.I
+                </h3>
+                <ul>
+                    <li><strong>۱. بیمه:</strong> حداکثر ۵ نفر مأمور/گنگ. حداکثر ۱ جوینر (۴ نفر داخل و ۱ جوینر، یا ۵ نفر
+                        داخل و بدون جوینر).</li>
+                    <li><strong>۲. هلدینگ:</strong> حداکثر ۱۰ نفر مأمور/گنگ. حداکثر ۲ جوینر (۸ داخل و ۲ جوینر، یا ۹ داخل
+                        و ۱
+                        جوینر، یا ۱۰ داخل بدون جوینر).</li>
+                    <li><strong>۳. موزه:</strong> حداکثر ۱۰ نفر مأمور/گنگ. جوینر ندارد (هر ۱۰ نفر باید داخل باشند).</li>
+                    <li><strong>۴. هایپرمارکت:</strong> حداکثر ۵ نفر مأمور/گنگ. هر ۵ رابر می توانند جوینر باشند. مأموران
+                        موظفند حتی پس از پایان زمان راب، ون دزدیده‌شده را تعقیب و متوقف کنند (درگیری مجاز است).</li>
+                </ul>
+                <p style="margin-right: 10px;">* جوینر به همدست رابر ها گفته می شود که داخل نیست و اطراف راب حضور دارد.
+                </p>
+
+                <h3>
+                    <!-- Refined and complete exclamation mark icon -->
+                    <svg class="section-icon icon-amber" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9.5" />
+                        <line x1="12" y1="7.5" x2="12" y2="12.5" stroke-width="2.2" />
+                        <circle cx="12" cy="16.5" r="1.2" fill="currentColor" stroke="none" />
+                    </svg>
+                    نکات تکمیلی در مورد رابری:
+                </h3>
+                <ul>
+                    <li>آموزش RBS و نحوه قرار دادن و برداشتن هر RB را به طور کامل یاد بگیرید.</li>
+                    <li>رنک Agent Management می‌تواند برای انجام رابری از هلیکوپتر فکشن استفاده کند.</li>
+                    <li>فکشن‌های نظامی Sheriff و Police برای رابری‌های خود، می‌توانند تیم بک‌آپ از فدرال درخواست کنند.
+                    </li>
+                    <li>
+                        در صورت CL کردن یک مجرم در راب، موظف هستید تا ۱۰ دقیقه منتظر بازگشت وی به سرور بمانید تا پس از
+                        بازگشت،
+                        مجازات و Clear او را اعمال کنید.
+                        در صورتی که فرد موردنظر پس از گذشت ۱۰ دقیقه به سرور بازنگردد، می‌توانید از طریق Staff برای وی
+                        درخواست
+                        Work ثبت کنید.
+                    </li>
+                    <li>توجه داشته باشید در رابری ها اگر روی مدیک Aim بگیرید، مدیک دیگر نمیتواند
+                        Revive کند و از ریوایو اشتباه جلوگیری می شود.</li>
+                </ul>
+
+                <!-- لاگ رابری -->
+                <h3>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                        <rect x="8" y="2" width="8" height="4" rx="1" />
+                    </svg>
+                    فرمت ثبت لاگ راب (Rob Log)
+                </h3>
+                <p>پس از اتمام راب، فرمت متنی زیر را به صورت دقیق تکمیل و در گروه لاگ ارسال کنید:</p>
+
+                <div class="log-template-card">
+                    <div class="log-template-header">
+                        <span class="log-template-title">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                                <rect x="8" y="2" width="8" height="4" rx="1" />
+                            </svg>
+                            فرمت ثبت لاگ راب (Rob Log)
+                        </span>
+                        <button type="button" class="cmd-copy-btn" onclick="copyLog(this)" title="کپی فرمت لاگ"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin-left: 4px;"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg><span>کپی الگوی لاگ</span></button>
+                    </div>
+                    <div class="log-template-content">
+                        Rob: [Bime / Holding / Museum / Hypermarket]<br>
+                        Time Start Rob: [HH:MM]<br>
+                        Team: [Your Name _ Teammate 1 _ Teammate 2 _ ...]<br>
+                        Status: [10-10 / 10-11]<br>
+                        Backup: [None / Backup Team Names]
+                    </div>
+                </div>
+            </div>
+            <div class="dept-end-bar">— پایان دستورالعمل بخش Agent —</div>
+        </section>
+            </div>
+
+            <div class="tab-panel" id="tab-dea-training" data-tab="dea-training" data-title="آموزش بخش DEA">
+        <section id="sec-dea-training" class="dept-section dept-dea">
+            <div class="dept-ribbon">
+                <span>دپارتمان DEA ›› آموزش، قوانین و نکات</span>
+                <span style="direction: ltr;">F.B.I DEA</span>
+            </div>
+            <div class="dept-body">
+                <h2 style="border-top: 6px solid var(--fbi-blue-light);" id="heading-dea-training">
+                    <svg class="section-icon icon-navy" viewBox="0 0 100 100" width="22" height="22"
+                        fill="currentColor">
+                        <path
+                            d="M 88 9 L 84 8 L 81 11 L 76 13 L 74 15 L 72 16 L 70 16 L 63 20 L 61 20 L 55 23 L 51 28 L 50 30 L 50 32 L 48 35 L 46 31 L 44 29 L 40 27 L 34 28 L 24 23 L 23 26 L 26 31 L 27 34 L 26 39 L 28 44 L 32 47 L 32 50 L 30 50 L 28 51 L 22 57 L 20 61 L 20 63 L 16 70 L 16 72 L 15 74 L 13 76 L 11 81 L 8 84 L 9 88 L 13 90 L 19 90 L 22 86 L 22 80 L 23 78 L 27 78 L 28 88 L 33 88 L 37 86 L 38 84 L 37 75 L 38 70 L 41 71 L 43 76 L 43 80 L 48 79 L 53 75 L 44 67 L 44 65 L 47 63 L 57 72 L 60 81 L 61 86 L 63 90 L 65 92 L 67 93 L 70 93 L 72 92 L 75 89 L 82 90 L 84 89 L 88 85 L 89 83 L 89 78 L 88 76 L 91 73 L 91 66 L 89 64 L 87 64 L 84 62 L 82 62 L 73 59 L 69 57 L 68 54 L 63 50 L 62 47 L 65 45 L 70 50 L 73 54 L 77 51 L 79 48 L 79 43 L 75 43 L 72 42 L 70 40 L 71 37 L 84 38 L 86 37 L 88 33 L 87 27 L 79 28 L 77 26 L 78 23 L 83 23 L 87 22 L 90 20 L 90 13 Z" />
+                    </svg>
+                    آموزش بخش DEA
+                </h2>
+                <p>بخش DEA یکی از مهم‌ترین بخش‌های کل سرور محسوب میشود. وظیفه اصلی نیروهای این بخش، شناسایی و دستگیری
+                    افراد
+                    تحت تعقیب (Wanted) و همچنین برخورد با فعالیت‌های غیرقانونی (مواد مخدر، لاک‌پیک، سلاح غیرمجاز) است.
+                </p>
+                <ul>
+                    <li>یکی از RP های مهم این بخش، بازجویی از مجرمین می باشد که انجام آن الزامی نیست.</li>
+                    <li>محل 10.1 بخش DEA در <strong>اتاق جلسه طبقه دوم</strong> می باشد.</li>
+                </ul>
+
+                <figure class="dept-photo-frame">
+                    <img class="dept-photo-img" loading="lazy" decoding="async" src="./dea_team.jpeg"
+                        alt="تیم عملیاتی بخش DEA">
+                    <figcaption class="dept-photo-caption">تیم عملیاتی بخش DEA</figcaption>
+                </figure>
+
+                <h3>
+                    <svg class="section-icon icon-rose" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9" />
+                        <line x1="12" y1="1" x2="12" y2="4" />
+                        <line x1="12" y1="20" x2="12" y2="23" />
+                        <line x1="1" y1="12" x2="4" y2="12" />
+                        <line x1="20" y1="12" x2="23" y2="12" />
+                        <circle cx="12" cy="9.5" r="2.2" />
+                        <path d="M7.8 17.5c0-2.3 1.9-3.7 4.2-3.7s4.2 1.4 4.2 3.7" />
+                    </svg>
+                    نحوه شروع و به اتمام رساندن RP وانتدگیری
+                </h3>
+                <p>مأموران بخش DEA توسط رنک DEA Management به گروه های ۲ الی ۳ نفره تقسیم می شوند.</p>
+                <p>تعداد وانتد هر شخص اگر ماسک نداشته باشد، با ستاره های قرمز مشخص خواهد بود. همچنین از پنل /mdc میتوان
+                    افراد
+                    وانتد دار را مشاهده کرد.</p>
+                <p>روش‌های پیدا کردن افراد تحت تعقیب:</p>
+                <ol>
+                    <li><strong>گشت NCZ ها:</strong> میتوانید به مکان های شلوغ مانند NCZ ها بروید و کسانی که
+                        وانتد دارند را دستگیر کنید. اگر شخصی ماسک داشت، اخطار بدید ماسکش رو در بیاره.
+                    </li>
+                    <li><strong>استفاده از /mdc:</strong>افرادی که Wanted دارند رو از این پنل پیدا کنید و سپس با ردیابی
+                        موبایل، اون رو تعقیب و دستگیر کنید.</li>
+                </ol>
+                <p>اولویت اصلی این هست که پیش از شروع درگیری مسلحانه، تلاش کنید مجرم را دستگیر کنید.</p>
+                <h4>بررسی شرایط مجرم</h4>
+                <ol>
+                    <li><strong>بررسی مکان فرد:</strong> ابتدا ببینید فرد در کجا حضور دارد. در NCZ استفاده از تیر جنگی
+                        ممنوع است (در NCZ فقط بعد از ۳ اخطار اجازه شلیک تیزر دارید). ورود به Redzone یا Capture ممنوع
+                        است. همچنین باید از hq گنگ ها فاصله بگیرید.</li>
+                    <li><strong>بررسی ماسک:</strong> در صورت داشتن ماسک، از شخص بخواهید ماسک خود را بردارد. در صورت عدم
+                        همکاری، دستگیری
+                        مجاز است. پس از دستگیر و Cuff کردن شخصی که ماسک داره، با دکمه Remove Mask میتوانید ماسکشو از
+                        صورتش
+                        در
+                        بیارید.
+                    </li>
+                    <li><strong>نحوه برخورد با Wanted ها:</strong>
+                        <ul>
+                            <li><strong>وانتد ۱ و ۲:</strong> حکم تیر جنگی صادر نمی شود و ابتدا باید از آن ها
+                                درخواست کنید خود را تسلیم کنند. در صورت فرار، می توانید ۳ بار اخطار داده و در نهایت با
+                                استفاده از
+                                تیزر او را متوقف و دستگیر کنید.</li>
+                            <li><strong>وانتد ۳ و ۴:</strong> حکم تیر جنگی صادر می شود؛ اما ممکن است این شخص تسلیم شود و
+                                نباید در لحظه اول درگیری مسلحانه انجام بدید. این مجرم نیازی به ۳ اخطار ندارد. در صورت
+                                فرار
+                                یا عدم تسلیم مجرم یا قصد درگیری
+                                او، تیر جنگی مجاز است. </li>
+                            <li><strong>وانتد ۵ و ۶:</strong> حکم تیر جنگی از همان ابتدا صادر می باشد. احتیاط کنید زیرا
+                                احتمال درگیری مسلحانه
+                                بالاست.</li>
+                        </ul>
+                    </li>
+                </ol>
+                <p>در صورتی که مجرم مسلح است، شما نیز باید سلاح سنگین در دست خود داشته باشید. درصورتی که روی شما ایم
+                    بگیرند،
+                    حکم تیر جنگی برای شما صادر است. مجرم اگر حین کار خلاف مانند خفت گیری باشد، حکم تیر جنگی صادر است.
+                </p>
+                <p>شخص Wanted باید در سریع‌ترین زمان ممکن به بازداشتگاه منتقل شود. اگر Wanted در درگیری زخمی یا ناک شد،
+                    به
+                    او دستبند بزنید تا نتواند خودش را خلاص کند. سپس درخواست Medic
+                    کنید. اما در صورت پیروزی تیم مجرم یا Wanted، مأموران DEA تا ۳۰ دقیقه حق درگیری مسلحانه مجدد ندارند.
+                </p>
+
+                <h3>
+                    <svg class="section-icon icon-rose" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" />
+                        <line x1="7.5" y1="4.27" x2="16.5" y2="9.42" />
+                        <polyline points="3.29 7 12 12 20.71 7" />
+                        <line x1="12" y1="22" x2="12" y2="12" />
+                        <path d="M17 13l5 5M17 18l5-5" />
+                    </svg>
+                    نحوه شروع و به اتمام رساندن RP فروشنده آیتم غیر مجاز
+                </h3>
+                <p>مأموران بخش DEA توسط رنک DEA Management به گروه های ۲ نفره تقسیم می شوند. برای این آرپی یک نفر باید
+                    دیوتی
+                    رسمی فدرال و یک نفر دیوتی لباس شخصی یا همان Undercover باشد.</p>
+                <p>شخصی که Undercover می باشد، باید قوانین Undercover را بداند و با آن آشنا باشد. آموزش و قوانین این
+                    دیوتی
+                    در ادامه همین PDF قابل مشاهده می باشد.</p>
+                <p>فردی که آندرکاور هست، باید از کسانی که دارند معامله مواد مخدر می کنند یا سلاح و آیتم های غیر مجاز می
+                    فروشند مدرک جمع آوری کند و سپس با همکار خود، اقدام به دستگیری کند.
+                    فردی که دیوتی و یونیفرم رسمی فدرال را دارد، جهت شک نکردن فروشنده، باید در جایی امن و نزدیک به همکار
+                    آندرکاور خود باشد و نباید قابل تشخیص باشد.
+                    در ابتدا مأمور Undercover یک فروشنده پیدا کند. اگر مأمور Undercover هستید، باید به صورت طبیعی از
+                    اشخاص
+                    فروشنده، درخواست Weed یا آیتم غیر مجاز یا سلاح بکنید. حین این که فروشنده قصد فروش آیتم به شما
+                    را دارد، حتما از همان صفحه Trade او اسکرین شات بگیرید (F12) و یا در صورت امکان، رکورد داشته باشید.
+                    آیدی
+                    و
+                    اسم فرد فروشنده حتما باید داخل مدرک شما به صورت واضح باشد. وقتی که مدارک لازم را جمع آوری کردید،
+                    ترید رو
+                    قبول نکنید هدف فقط این بود که مدارک برای دستگیری فروشنده جمع آوری شود</p>
+                <h4>آیتم‌های غیرمجاز:</h4>
+
+                <ul>
+                    <li>مواد مخدر (Weed) — تعداد بالای ۳ عدد</li>
+                    <li>سلاح‌های AK-47، Tec-9، Glock-18 و Colt-45</li>
+                    <li>آیتم‌های LockPick، SimChin و قیچی انبر</li>
+                </ul>
+                <p>
+                    وقتی به مجرمین دستبند زدید، باید جیب های آن ها را بگردید و اگر آیتم های غیرمجاز ذکر شده را داشتند،
+                    از آن
+                    ها بخواهید که آیتم ها را به شما بدهند. توجه کنید در هر صورت اگر شخصی آیتم هایش را تحویل ندهد، در
+                    بازداشتگاه آیتم های او از بین می رود
+                </p>
+                <p>
+                    این آرپی نیاز به بازجویی دارد.
+                    در بازجویی افراد مجرم، جرم آن ها را توضیح دهید و از آنها اعتراف بگیرید حتما با /me & /do آرپی را
+                    انجام
+                    دهید.
+                </p>
+                <p> در نهایت شخص مجرم را بازداشت کنید.</p>
+                <p>
+                    پیشنهاد کثیف در بازجویی: می توانید بگویید آیتم های غیر مجاز را به شما تحویل دهد و بعد از اتمام مدت
+                    بازداشت، نصف آن ها را به خودش برگردانید
+                </p>
+
+                <h3>
+                    <svg class="section-icon icon-teal" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    آموزش و قوانین UnderCover (لباس شخصی)
+                </h3>
+                <p>
+                    استفاده از دیوتی UnderCover در تایم کاری و برای انجام RP فقط با اجازه رنک DEA Management به بالا
+                    امکان
+                    پذیر است.
+                    هدف استفاده از دیوتی لباس شخصی یا همان Undercover، برای دستگیری مجرم ها به صورت نامحسوس و یا به قصد
+                    جمع
+                    آوری مدرک از فعالیت های غیرقانونی افراد می باشد
+                </p>
+                <ul>
+                    <li>در آرپی فروشنده مواد مخدر و آیتم های غیرقانونی، شما از این دیوتی باید جهت شناسایی فروشنده ها
+                        استفاده
+                        کنید. نحوه انجام آن قبل تر توضیح داده شده است.</li>
+                    <li>استفاده از این دیوتی برای وانتدگیری برای وانتد های +۴ امکان پذیر می باشد. به هیچ عنوان نباید
+                        هویت
+                        شما در این حالت لو برود. برای مثال: شما حق ندارید با دیوتی Undercover داخل NCZ به شخصی اخطار
+                        بدهید.
+                        از این دیوتی می توانید جهت دستگیری سریع افراد وانتد بالا استفاده کنید.</li>
+                    <li>اگر کسی هویت شما در این دیوتی لو می دهد، با مدرک می توانید او را دستگیر و مجازات کنید.</li>
+                    <li>امکان دارد در لحظه دستگیری فرد وانتد دار یا فروشنده آیتم های غیر مجاز، هویت شما در آن مکان لو
+                        برود.
+                        که نهایتا در فرصت مناسب باید لباس عوض کنید.</li>
+                    <li>جهت شناسایی نشدن توسط سایر اعضای فکشن، Backup خود را خاموش کنید.</li>
+                    <li>
+                        بعد از پایان تایم کاری با این دیوتی بدون اجازه می توانید بروید اما حق Faction Abuse را ندارید.
+
+                    </li>
+                </ul>
+
+                <h3>
+                    <!-- Refined and complete exclamation mark icon -->
+                    <svg class="section-icon icon-amber" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9.5" />
+                        <line x1="12" y1="7.5" x2="12" y2="12.5" stroke-width="2.2" />
+                        <circle cx="12" cy="16.5" r="1.2" fill="currentColor" stroke="none" />
+                    </svg>
+                    نکات تکمیلی و قوانین DEA:
+                </h3>
+                <ul>
+                    <li>رنک DEA Management می‌تواند برای انجام RP از هلیکوپتر فکشن استفاده کند.</li>
+                    <li>همیشه بهتر است از اقدامات سوژه مورد نظر اسکرین شات و رکورد داشته باشید.</li>
+                    <li>حق ایجاد بی نظمی در استیشن فکشن های دیگر برای دستگیری مجرم را ندارید.</li>
+                    <li>در صورتی که مجرم در دیوتی فکشن باشد، به صورت محترمانه با های‌رنک همان فکشن در جریان بگذارید تا
+                        مجرم
+                        را تحویل بدهند.</li>
+                    <li>حتما باید مجرم را با ماشین فکشن فدرال به استیشن منتقل کنید.</li>
+                    <li>اگر فرد تحت تعقیب در Rob حضور داشته باشد، باید صبر کنید تا راب به پایان برسد و پس از آن برای
+                        دستگیری
+                        وی اقدام کنید.</li>
+                    <li>در صورت ایجاد مزاحمت توسط سایر شهروندان هنگام دستگیری مجرم، در صورت داشتن مدرک معتبر می‌توانید
+                        فرد
+                        مزاحم را دستگیر کرده و بر اساس میزان مجازات تعیین‌شده، او را مجازات کنید. این قانون شامل
+                        شهروندان
+                        عادی و همچنین اعضای سایر فکشن‌ها در حالت دیوتی نیز می‌شود.</li>
+                    <li>آموزش RBS و نحوه قرار دادن و برداشتن هر RB را به طور کامل یاد بگیرید.</li>
+                    <li>در صورت CL کردن یک مجرم وسط RP، موظف هستید تا ۱۰ دقیقه منتظر بازگشت وی به سرور بمانید تا پس از
+                        بازگشت، مجددا دستگیر کرده و به استیشن بیاورید جهت بازجویی و مجازات. در صورتی که فرد موردنظر پس
+                        از
+                        گذشت ۱۰ دقیقه به سرور بازنگردد، می توانید از طریق Staff برای وی درخواست Work ثبت کنید.</li>
+
+                </ul>
+
+                <!-- لاگ بازداشت و دپارتمان DEA -->
+                <h3>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                        <rect x="8" y="2" width="8" height="4" rx="1" />
+                    </svg>
+                    فرمت ثبت لاگ بازداشت وانتد یا فروشنده مواد مخدر (DEA / Arrest Log)
+                </h3>
+                <p>برای ثبت لاگ دستگیری، ارسال <b>عکس (اسکرین‌شات) از صفحه Arrest</b> به همراه کپشن زیر در گروه لاگ
+                    الزامی
+                    است:</p>
+
+                <div class="log-template-card">
+                    <div class="log-template-header">
+                        <span class="log-template-title">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                                <rect x="8" y="2" width="8" height="4" rx="1" />
+                            </svg>
+                            فرمت ثبت لاگ بازداشت (DEA / Arrest Log)
+                        </span>
+                        <button type="button" class="cmd-copy-btn" onclick="copyLog(this)" title="کپی فرمت لاگ"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin-left: 4px;"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg><span>کپی الگوی لاگ</span></button>
+                    </div>
+                    <div class="log-template-content">
+                        Username: [Target Username]<br>
+                        Time arrest: [1-15 Minutes]<br>
+                        Reason: [Wanted 1-6 / Other Reasons]<br>
+                        Team: [Your Name _ Teammate 1 _ Teammate 2 _ ...]
+                    </div>
+                </div>
+            </div>
+            <div class="dept-end-bar">— پایان دستورالعمل بخش DEA —</div>
+        </section>
+            </div>
+
+            <div class="tab-panel" id="tab-rank-system" data-tab="rank-system" data-title="سیستم تغییر رنک و سطوح انضباطی">
+        <section id="sec-rank-system">
+            <h2 style="border-top: 6px solid var(--color-rank);" id="heading-rank-system">
+                <svg class="section-icon icon-emerald" viewBox="0 0 24 24" width="22" height="22" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9l6-5 6 5M6 14l6-5 6 5M6 19l6-5 6 5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                سیستم تغییر رنک و سطوح انضباطی در فکشن F.B.I
+            </h2>
+            <p>اعضای محترم فکشن فدرال موظف هستند پیش از حضور در جلسات هفتگی و اقدام برای درخواست ارتقای درجه، تمامی
+                قوانین و ضوابط مربوط به فعالیت‌های روزانه، ثبت صحیح لاگ‌ها، حفظ حد نصاب ریپوتیشن و رعایت کامل اصول
+                رول‌پلی را به دقت بررسی کرده و متوجه باشند که هرگونه بی‌نظمی، گزارش نادرست یا عدم توانایی در اجرای
+                مسئولیت‌های مرتبط با رنک جدید می‌تواند علاوه بر لغو روند ارتقا، منجر به صدور وارن، تنزل رتبه یا حتی
+                توبیخ‌های انضباطی جدی شود.</p>
+            <h4>رنک‌آپ(Rank Up):</h4>
+            <p style="margin-right: 10px;"><b>اعضای فکشن F.B.I فقط در جلسه هفتگی رنک آپ، فرصت ارتقا به درجه یا رنک
+                    بالاتر دارند.
+                    ارتقای Rank فقط بر اساس زمان حضور در فکشن، انجام نمی شود و عملکرد عضو نیز اهمیت دارد.</b></p>
+            <p style="margin-right: 10px;"><b>بر اساس عوامل زیر صورت می گیرد.</b></p>
+
+            <ol>
+                <li>فعالیت منظم و مشارکت فعال داشته باشید. (لاگ های شما برای رنک‌آپ بررسی می شوند و لاگ گمراه کننده،
+                    وارن به همراه دارد)</li>
+                <li>درصورتی که قوانین را به صورت کامل رعایت و از تخلفات مهارت های RP پرهیز کرده باشید.</li>
+                <li>ریپوتیشن +۲۵ داشته باشید.</li>
+                <li>در صورتی که بیشتر از ۴ روز عضو فکشن باشید.</li>
+                <li>درصورتی که طی ۶ روز، رنک آپ نشده اید.</li>
+                <li>درصورتی که وارن نداشته باشید. یا پوینت های شما به تعدادی باشد که وارن شما نادیده گرفته شود.</li>
+                <li>برای رنک های خیلی بالا، سن OOC ملاک است.</li>
+                <li>برای رنک آپ به رنکی با اسلات محدود، الویت رنک آپ با اشخاصی هست که پوینت بیشتری داشته باشد.</li>
+                <li>توانایی انجام مسئولیت های رنک بالاتر را داشته باشید.</li>
+            </ol>
+
+            <p style="margin-right: 10px;">* رنک بالاتر = مسئولیت بیشتر</p>
+
+            <h4>رنک‌داون(Rank Down):</h4>
+            <p style="margin-right: 10px;"><b>تنزل رنک میتواند بجای وارن یا توبیخ، استفاده شود.
+                    همچنین بر اساس عوامل زیر صورت می گیرد.</b></p>
+
+            <ol>
+                <li>تخلفات انظباطی مکرر و جدی</li>
+                <li>کاهش شدید فعالیت</li>
+                <li>عدم رعایت قوانین فکشن یا اختلال در نظم فکشن</li>
+                <li>در صورتی که توانایی انجام مسئولیت های رنک خود را نداشته باشید.</li>
+            </ol>
+
+            <h4>سطوح انضباطی:</h4>
+            <ul>
+                <li><strong>هشدار شفاهی:</strong> اولین برخورد با تخلفات جزئی</li>
+                <li><strong>هشدار کتبی (وارن):</strong> برای تکرار تخلفات با شدت متوسط</li>
+                <li><strong>توبیخ:</strong> محرومیت موقت از فعالیت در فکشن</li>
+                <li><strong>تنزل رتبه:</strong> بستگی به تشخیص های رنک، بجای وارن یا توبیخ استفاده می شود.</li>
+                <li><strong>اخراج:</strong> عدم حضور در سرور به مدت طولانی یا تخلفات بسیار سنگین</li>
+            </ul>
+
+            <p style="margin-right: 10px;"> * هر وارن و پوینت بعد از ۷ روز پاک می شود.<br>
+                * در صورت ۳ وارنه شدن، توبیخ ۵ روزه به همراه دارد.</p>
+        </section>
+            </div>
+
+            <div class="tab-panel" id="tab-rank-duties" data-tab="rank-duties" data-title="وظایف و دسترسی‌های هر رنک">
+        <section id="sec-rank-duties">
+            <!--Ranks-->
+
+            <h2 style="border-top: 6px solid var(--color-dea);" id="heading-rank-duties">
+                <svg class="section-icon icon-purple" viewBox="0 0 24 24" width="22" height="22" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                </svg>
+                وظایف و دسترسی‌های هر رنک
+            </h2>
+            <br>
+            <div class="ranks-container">
+                <!-- Director (icon1) -->
+                <div class="rank-card">
+                    <div class="rank-header">
+                        <!-- icon1: White Pullover shirt + Navy blue Tactical Vest -->
+                        <svg class="rank-icon-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- White Pullover Long Sleeves -->
+                            <path
+                                d="M13 6 L5 11 L4 29.5 L9 30 L10.8 17 L11 31 L25 31 L25.2 17 L27 30 L32 29.5 L31 11 L23 6 Q18 8.5 13 6 Z"
+                                fill="#ffffff" stroke="#94a3b8" stroke-width="0.75" stroke-linejoin="round" />
+                            <line x1="4" y1="27" x2="9" y2="27.5" stroke="#cbd5e1" stroke-width="0.6" />
+                            <line x1="27" y1="27.5" x2="32" y2="27" stroke="#cbd5e1" stroke-width="0.6" />
+                            <path d="M13 6 L12 9 L18 12 L24 9 L23 6 Q18 8 13 6 Z" fill="#f1f5f9" stroke="#94a3b8"
+                                stroke-width="0.6" />
+                            <!-- Navy Blue Tactical Vest (Standard) -->
+                            <path
+                                d="M11.5 6.5 L14.5 6.2 Q18 12 21.5 6.2 L24.5 6.5 Q26 11 26 16 L26 27.5 L10 27.5 L10 16 Q10 11 11.5 6.5 Z"
+                                fill="#091e3a" stroke="#051020" stroke-width="0.8" />
+                            <line x1="18" y1="12" x2="18" y2="27.5" stroke="#1e3a5f" stroke-width="0.8" />
+                            <line x1="10" y1="16" x2="26" y2="16" stroke="#152e4d" stroke-width="0.6" />
+                            <rect x="8.5" y="19" width="3" height="1.6" rx="0.4" fill="#051020" />
+                            <rect x="24.5" y="19" width="3" height="1.6" rx="0.4" fill="#051020" />
+                            <rect x="8.5" y="23" width="3" height="1.6" rx="0.4" fill="#051020" />
+                            <rect x="24.5" y="23" width="3" height="1.6" rx="0.4" fill="#051020" />
+                        </svg>
+                        <span class="rank-title">Director</span>
+                    </div>
+                    <p class="rank-desc">مدیریت نهایی و تصمیم گیری کلان را انجام می دهد.</p>
+                    <div class="rank-cars-container">
+                        <span class="rank-cars-label">وسایل نقلیه مجاز:</span>
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/497.png" alt="497">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/439.png" alt="439">
+
+                    </div>
+                </div>
+
+                <!-- Deputy Director (icon1) -->
+                <div class="rank-card">
+                    <div class="rank-header">
+                        <!-- icon1: White Pullover shirt + Navy blue Tactical Vest -->
+                        <svg class="rank-icon-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- White Pullover Long Sleeves -->
+                            <path
+                                d="M13 6 L5 11 L4 29.5 L9 30 L10.8 17 L11 31 L25 31 L25.2 17 L27 30 L32 29.5 L31 11 L23 6 Q18 8.5 13 6 Z"
+                                fill="#ffffff" stroke="#94a3b8" stroke-width="0.75" stroke-linejoin="round" />
+                            <line x1="4" y1="27" x2="9" y2="27.5" stroke="#cbd5e1" stroke-width="0.6" />
+                            <line x1="27" y1="27.5" x2="32" y2="27" stroke="#cbd5e1" stroke-width="0.6" />
+                            <path d="M13 6 L12 9 L18 12 L24 9 L23 6 Q18 8 13 6 Z" fill="#f1f5f9" stroke="#94a3b8"
+                                stroke-width="0.6" />
+                            <!-- Navy Blue Tactical Vest (Standard) -->
+                            <path
+                                d="M11.5 6.5 L14.5 6.2 Q18 12 21.5 6.2 L24.5 6.5 Q26 11 26 16 L26 27.5 L10 27.5 L10 16 Q10 11 11.5 6.5 Z"
+                                fill="#091e3a" stroke="#051020" stroke-width="0.8" />
+                            <line x1="18" y1="12" x2="18" y2="27.5" stroke="#1e3a5f" stroke-width="0.8" />
+                            <line x1="10" y1="16" x2="26" y2="16" stroke="#152e4d" stroke-width="0.6" />
+                            <rect x="8.5" y="19" width="3" height="1.6" rx="0.4" fill="#051020" />
+                            <rect x="24.5" y="19" width="3" height="1.6" rx="0.4" fill="#051020" />
+                            <rect x="8.5" y="23" width="3" height="1.6" rx="0.4" fill="#051020" />
+                            <rect x="24.5" y="23" width="3" height="1.6" rx="0.4" fill="#051020" />
+                        </svg>
+                        <span class="rank-title">Deputy Director</span>
+                    </div>
+                    <p class="rank-desc">مسئول نظارت به رنک های بالا، بررسی گزارش های Dispatcher و Inspector، برگذاری
+                        جلسات مدیریتی، شرکت در جلسات بین فکشن ها، برخورد با تخلفات، مدیریت رنک ها، و ارائه گزارشات خود
+                        به رنک Director.</p>
+                    <div class="rank-cars-container">
+                        <span class="rank-cars-label">وسایل نقلیه مجاز:</span>
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/497.png" alt="497">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/439.png" alt="439">
+                    </div>
+                </div>
+
+                <!-- Dispatcher (icon2) -->
+                <div class="rank-card">
+                    <div class="rank-header">
+                        <!-- icon2: Dark Gray Pullover shirt + Navy blue Tactical Vest -->
+                        <svg class="rank-icon-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Dark Gray Pullover Long Sleeves -->
+                            <path
+                                d="M13 6 L5 11 L4 29.5 L9 30 L10.8 17 L11 31 L25 31 L25.2 17 L27 30 L32 29.5 L31 11 L23 6 Q18 8.5 13 6 Z"
+                                fill="#334155" stroke="#1e293b" stroke-width="0.75" stroke-linejoin="round" />
+                            <line x1="4" y1="27" x2="9" y2="27.5" stroke="#1e293b" stroke-width="0.6" />
+                            <line x1="27" y1="27.5" x2="32" y2="27" stroke="#1e293b" stroke-width="0.6" />
+                            <path d="M13 6 L12 9 L18 12 L24 9 L23 6 Q18 8 13 6 Z" fill="#1e293b" stroke="#0f172a"
+                                stroke-width="0.6" />
+                            <!-- Navy Blue Tactical Vest (Standard) -->
+                            <path
+                                d="M11.5 6.5 L14.5 6.2 Q18 12 21.5 6.2 L24.5 6.5 Q26 11 26 16 L26 27.5 L10 27.5 L10 16 Q10 11 11.5 6.5 Z"
+                                fill="#091e3a" stroke="#051020" stroke-width="0.8" />
+                            <line x1="18" y1="12" x2="18" y2="27.5" stroke="#1e3a5f" stroke-width="0.8" />
+                            <line x1="10" y1="16" x2="26" y2="16" stroke="#152e4d" stroke-width="0.6" />
+                            <rect x="8.5" y="19" width="3" height="1.6" rx="0.4" fill="#051020" />
+                            <rect x="24.5" y="19" width="3" height="1.6" rx="0.4" fill="#051020" />
+                            <rect x="8.5" y="23" width="3" height="1.6" rx="0.4" fill="#051020" />
+                            <rect x="24.5" y="23" width="3" height="1.6" rx="0.4" fill="#051020" />
+                        </svg>
+                        <span class="rank-title">Dispatcher</span>
+                    </div>
+                    <p class="rank-desc">این رنک برای نگاه کلی به هر بخش از فکشن بکار می رود. برای مدیریت اعضا نیست اما
+                        مسئولیت عملکرد هر بخش را برعهده دارد. مسئول مستقیم قسمت DEA یا Agent (این رنک تنها برای هر بخش
+                        یک اسلات دارد). می تواند قوانین یک بخش را با مشورت رنک های بالاتر، تنظیم کند. میتواند برای همه
+                        Unit ها تصمیم گیری کند و یا یک Management را به Unit اختصاص دهد. همچنین از انجام صحیح RP ها
+                        مطمئن شود.</p>
+                    <div class="rank-cars-container">
+                        <span class="rank-cars-label">وسایل نقلیه مجاز:</span>
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/497.png" alt="497">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/439.png" alt="439">
+                    </div>
+                </div>
+
+                <!-- Inspector (icon2) -->
+                <div class="rank-card">
+                    <div class="rank-header">
+                        <!-- icon2: Dark Gray Pullover shirt + Navy blue Tactical Vest -->
+                        <svg class="rank-icon-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Dark Gray Pullover Long Sleeves -->
+                            <path
+                                d="M13 6 L5 11 L4 29.5 L9 30 L10.8 17 L11 31 L25 31 L25.2 17 L27 30 L32 29.5 L31 11 L23 6 Q18 8.5 13 6 Z"
+                                fill="#334155" stroke="#1e293b" stroke-width="0.75" stroke-linejoin="round" />
+                            <line x1="4" y1="27" x2="9" y2="27.5" stroke="#1e293b" stroke-width="0.6" />
+                            <line x1="27" y1="27.5" x2="32" y2="27" stroke="#1e293b" stroke-width="0.6" />
+                            <path d="M13 6 L12 9 L18 12 L24 9 L23 6 Q18 8 13 6 Z" fill="#1e293b" stroke="#0f172a"
+                                stroke-width="0.6" />
+                            <!-- Navy Blue Tactical Vest (Standard) -->
+                            <path
+                                d="M11.5 6.5 L14.5 6.2 Q18 12 21.5 6.2 L24.5 6.5 Q26 11 26 16 L26 27.5 L10 27.5 L10 16 Q10 11 11.5 6.5 Z"
+                                fill="#091e3a" stroke="#051020" stroke-width="0.8" />
+                            <line x1="18" y1="12" x2="18" y2="27.5" stroke="#1e3a5f" stroke-width="0.8" />
+                            <line x1="10" y1="16" x2="26" y2="16" stroke="#152e4d" stroke-width="0.6" />
+                            <rect x="8.5" y="19" width="3" height="1.6" rx="0.4" fill="#051020" />
+                            <rect x="24.5" y="19" width="3" height="1.6" rx="0.4" fill="#051020" />
+                            <rect x="8.5" y="23" width="3" height="1.6" rx="0.4" fill="#051020" />
+                            <rect x="24.5" y="23" width="3" height="1.6" rx="0.4" fill="#051020" />
+                        </svg>
+                        <span class="rank-title">Inspector</span>
+                    </div>
+                    <p class="rank-desc">این رنک برای نگاه جزئی به فکشن به کار می رود. مسئول اصلی نظارت و بررسی Log فکشن
+                        است. فعالیت روزانه رنک های پایین تر از خود را بررسی می کند. در صورت نیاز برای هر قسمت از فکشن
+                        جلسات آموزشی برگذار می کند. مستقیما گزارشهای مهم خود را به Deputy Director ارائه میکند.</p>
+                    <div class="rank-cars-container">
+                        <span class="rank-cars-label">وسایل نقلیه مجاز:</span>
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/497.png" alt="497">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/439.png" alt="439">
+                    </div>
+                </div>
+
+                <!-- Agent Management (icon3) -->
+                <div class="rank-card">
+                    <div class="rank-header">
+                        <!-- icon3: Black T-shirt + Navy blue Tactical Vest (Detailed) -->
+                        <svg class="rank-icon-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Black T-Shirt Short Sleeves -->
+                            <path
+                                d="M13 6 L5 11 L3 19 L8.5 20.2 L10.8 16 L11 31 L25 31 L25.2 16 L27.5 20.2 L33 19 L31 11 L23 6 Q18 8.5 13 6 Z"
+                                fill="#18181b" stroke="#09090b" stroke-width="0.75" stroke-linejoin="round" />
+                            <path d="M13 6 Q18 8.5 23 6 Q18 10 13 6 Z" fill="#27272a" stroke="#09090b"
+                                stroke-width="0.5" />
+                            <line x1="3.5" y1="18" x2="8" y2="19.2" stroke="#27272a" stroke-width="0.6" />
+                            <line x1="28" y1="19.2" x2="32.5" y2="18" stroke="#27272a" stroke-width="0.6" />
+                            <!-- Navy Blue Tactical Vest (Detailed) -->
+                            <path
+                                d="M11.5 6.5 L14.5 6.2 Q18 12 21.5 6.2 L24.5 6.5 Q26 11 26 16 L26 27.5 L10 27.5 L10 16 Q10 11 11.5 6.5 Z"
+                                fill="#091e3a" stroke="#051020" stroke-width="0.8" />
+                            <line x1="18" y1="12" x2="18" y2="27.5" stroke="#1e3a5f" stroke-width="0.8" />
+                            <!-- Detailed Elements -->
+                            <rect x="14" y="13.5" width="8" height="2.2" rx="0.5" fill="#152e4d" stroke="#1e3a5f"
+                                stroke-width="0.5" />
+                            <rect x="11.2" y="17" width="4.5" height="3.8" rx="0.5" fill="#0e2444" stroke="#1e3a5f"
+                                stroke-width="0.5" />
+                            <rect x="20.3" y="17" width="4.5" height="3.8" rx="0.5" fill="#0e2444" stroke="#1e3a5f"
+                                stroke-width="0.5" />
+                            <rect x="8.5" y="19" width="3" height="1.6" rx="0.4" fill="#051020" />
+                            <rect x="24.5" y="19" width="3" height="1.6" rx="0.4" fill="#051020" />
+                        </svg>
+                        <span class="rank-title">Agent Management</span>
+                    </div>
+                    <p class="rank-desc">مسئولیت مدیریت نیروهای بخش Agent و نظارت بر عملکرد آن ها را بر عهده دارد. وظایف
+                        این رنک شامل تشکیل Unit برای نیروها و 10.1 برای Agent ها جهت انجام رابری ها و سایر RPهای مرتبط،
+                        تعیین وظایف هر نیرو پیش از شروع عملیات، برنامهریزی و هماهنگی در راب ها، می باشد. همچنین موظف است
+                        مشکلات و تخلفات مهم را به Inspector گزارش داده و با Dispatcher در جهت بهبود عملکرد بخش Agent
+                        همکاری کند.</p>
+                    <div class="rank-cars-container">
+                        <span class="rank-cars-label">وسایل نقلیه مجاز:</span>
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/497.png" alt="497">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/439.png" alt="439">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/427.png" alt="427">
+                    </div>
+                </div>
+
+                <!-- DEA Management (icon3) -->
+                <div class="rank-card">
+                    <div class="rank-header">
+                        <!-- icon3: Black T-shirt + Navy blue Tactical Vest (Detailed) -->
+                        <svg class="rank-icon-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Black T-Shirt Short Sleeves -->
+                            <path
+                                d="M13 6 L5 11 L3 19 L8.5 20.2 L10.8 16 L11 31 L25 31 L25.2 16 L27.5 20.2 L33 19 L31 11 L23 6 Q18 8.5 13 6 Z"
+                                fill="#18181b" stroke="#09090b" stroke-width="0.75" stroke-linejoin="round" />
+                            <path d="M13 6 Q18 8.5 23 6 Q18 10 13 6 Z" fill="#27272a" stroke="#09090b"
+                                stroke-width="0.5" />
+                            <line x1="3.5" y1="18" x2="8" y2="19.2" stroke="#27272a" stroke-width="0.6" />
+                            <line x1="28" y1="19.2" x2="32.5" y2="18" stroke="#27272a" stroke-width="0.6" />
+                            <!-- Navy Blue Tactical Vest (Detailed) -->
+                            <path
+                                d="M11.5 6.5 L14.5 6.2 Q18 12 21.5 6.2 L24.5 6.5 Q26 11 26 16 L26 27.5 L10 27.5 L10 16 Q10 11 11.5 6.5 Z"
+                                fill="#091e3a" stroke="#051020" stroke-width="0.8" />
+                            <line x1="18" y1="12" x2="18" y2="27.5" stroke="#1e3a5f" stroke-width="0.8" />
+                            <!-- Detailed Elements -->
+                            <rect x="14" y="13.5" width="8" height="2.2" rx="0.5" fill="#152e4d" stroke="#1e3a5f"
+                                stroke-width="0.5" />
+                            <rect x="11.2" y="17" width="4.5" height="3.8" rx="0.5" fill="#0e2444" stroke="#1e3a5f"
+                                stroke-width="0.5" />
+                            <rect x="20.3" y="17" width="4.5" height="3.8" rx="0.5" fill="#0e2444" stroke="#1e3a5f"
+                                stroke-width="0.5" />
+                            <rect x="8.5" y="19" width="3" height="1.6" rx="0.4" fill="#051020" />
+                            <rect x="24.5" y="19" width="3" height="1.6" rx="0.4" fill="#051020" />
+                        </svg>
+                        <span class="rank-title">DEA Management</span>
+                    </div>
+                    <p class="rank-desc">مسئولیت مدیریت نیروهای بخش DEA و نظارت بر عملکرد آنها در RPهای مرتبط با مواد
+                        مخدر و وانتدگیری را بر عهده دارد. وظایف این رنک شامل تیم بندی نیروها و 10.1 برای Agent ها جهت
+                        انجام رابری ها و سایر RPهای مرتبط، تعیین وظایف اعضا پیش از شروع عملیات، هماهنگی عملیات ها،
+                        همچنین موظف است تخلفات و مشکلات مهم را به Inspector گزارش داده و با Dispatcher برای بهبود عملکرد
+                        و هماهنگی بخش DEA همکاری کند.</p>
+                    <div class="rank-cars-container">
+                        <span class="rank-cars-label">وسایل نقلیه مجاز:</span>
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/497.png" alt="497">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/439.png" alt="439">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/427.png" alt="427">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/549.png" alt="549">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/529.png" alt="529">
+                    </div>
+                </div>
+
+                <!-- Special Agent (icon4) -->
+                <div class="rank-card">
+                    <div class="rank-header">
+                        <!-- icon4: Black T-shirt + blue Tactical Vest -->
+                        <svg class="rank-icon-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Black T-Shirt Short Sleeves -->
+                            <path
+                                d="M13 6 L5 11 L3 19 L8.5 20.2 L10.8 16 L11 31 L25 31 L25.2 16 L27.5 20.2 L33 19 L31 11 L23 6 Q18 8.5 13 6 Z"
+                                fill="#18181b" stroke="#09090b" stroke-width="0.75" stroke-linejoin="round" />
+                            <path d="M13 6 Q18 8.5 23 6 Q18 10 13 6 Z" fill="#27272a" stroke="#09090b"
+                                stroke-width="0.5" />
+                            <line x1="3.5" y1="18" x2="8" y2="19.2" stroke="#27272a" stroke-width="0.6" />
+                            <line x1="28" y1="19.2" x2="32.5" y2="18" stroke="#27272a" stroke-width="0.6" />
+                            <!-- Blue Tactical Vest (Standard) -->
+                            <path
+                                d="M11.5 6.5 L14.5 6.2 Q18 12 21.5 6.2 L24.5 6.5 Q26 11 26 16 L26 27.5 L10 27.5 L10 16 Q10 11 11.5 6.5 Z"
+                                fill="#1d4ed8" stroke="#172554" stroke-width="0.8" />
+                            <line x1="18" y1="12" x2="18" y2="27.5" stroke="#60a5fa" stroke-width="0.8" />
+                            <line x1="10" y1="16" x2="26" y2="16" stroke="#1e40af" stroke-width="0.6" />
+                            <rect x="8.5" y="19" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                            <rect x="24.5" y="19" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                            <rect x="8.5" y="23" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                            <rect x="24.5" y="23" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                        </svg>
+                        <span class="rank-title">Special Agent</span>
+                    </div>
+                    <p class="rank-desc">کمک دست رنک Management و یکی از رنک های ارشد بخش Agent است که وظیفه مشارکت فعال
+                        را بر عهده دارد. این رنک موظف است در اجرای صحیح عملیاتها با Agent Management همکاری کند و
+                        پیشنهاد خود را ارائه دهد و در صورت نیاز به رنک های پایین راهنمایی هایی را ارائه دهد و بر رعایت
+                        قوانین فکشن در حین RP نظارت داشته باشد. در صورت نبود Agent Management، این رنک توانایی
+                        Management را خواهد داشت.</p>
+                    <div class="rank-cars-container">
+                        <span class="rank-cars-label">وسایل نقلیه مجاز:</span>
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/427.png" alt="427">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/420.png" alt="420">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/585.png" alt="585">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/468.png" alt="468">
+                    </div>
+                </div>
+
+                <!-- Special DEA (icon4) -->
+                <div class="rank-card">
+                    <div class="rank-header">
+                        <!-- icon4: Black T-shirt + blue Tactical Vest -->
+                        <svg class="rank-icon-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Black T-Shirt Short Sleeves -->
+                            <path
+                                d="M13 6 L5 11 L3 19 L8.5 20.2 L10.8 16 L11 31 L25 31 L25.2 16 L27.5 20.2 L33 19 L31 11 L23 6 Q18 8.5 13 6 Z"
+                                fill="#18181b" stroke="#09090b" stroke-width="0.75" stroke-linejoin="round" />
+                            <path d="M13 6 Q18 8.5 23 6 Q18 10 13 6 Z" fill="#27272a" stroke="#09090b"
+                                stroke-width="0.5" />
+                            <line x1="3.5" y1="18" x2="8" y2="19.2" stroke="#27272a" stroke-width="0.6" />
+                            <line x1="28" y1="19.2" x2="32.5" y2="18" stroke="#27272a" stroke-width="0.6" />
+                            <!-- Blue Tactical Vest (Standard) -->
+                            <path
+                                d="M11.5 6.5 L14.5 6.2 Q18 12 21.5 6.2 L24.5 6.5 Q26 11 26 16 L26 27.5 L10 27.5 L10 16 Q10 11 11.5 6.5 Z"
+                                fill="#1d4ed8" stroke="#172554" stroke-width="0.8" />
+                            <line x1="18" y1="12" x2="18" y2="27.5" stroke="#60a5fa" stroke-width="0.8" />
+                            <line x1="10" y1="16" x2="26" y2="16" stroke="#1e40af" stroke-width="0.6" />
+                            <rect x="8.5" y="19" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                            <rect x="24.5" y="19" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                            <rect x="8.5" y="23" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                            <rect x="24.5" y="23" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                        </svg>
+                        <span class="rank-title">Special DEA</span>
+                    </div>
+                    <p class="rank-desc">کمک دست رنک Management و یکی از رنک های ارشد بخش DEA است که وظیفه مشارکت فعال
+                        را بر عهده دارد. این رنک موظف است در اجرای صحیح عملیاتها با DEA Management همکاری کند و پیشنهاد
+                        خود را ارائه دهد و در صورت نیاز به رنک های پایین راهنمایی هایی را ارائه دهد و بر رعایت قوانین
+                        فکشن در حین RP نظارت داشته باشد. در صورت نبود DEA Management، این رنک توانایی Management را
+                        خواهد داشت.</p>
+                    <div class="rank-cars-container">
+                        <span class="rank-cars-label">وسایل نقلیه مجاز:</span>
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/420.png" alt="420">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/585.png" alt="585">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/549.png" alt="549">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/529.png" alt="529">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/468.png" alt="468">
+                    </div>
+                </div>
+
+                <!-- Field Agent (icon4) -->
+                <div class="rank-card">
+                    <div class="rank-header">
+                        <!-- icon4: Black T-shirt + blue Tactical Vest -->
+                        <svg class="rank-icon-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Black T-Shirt Short Sleeves -->
+                            <path
+                                d="M13 6 L5 11 L3 19 L8.5 20.2 L10.8 16 L11 31 L25 31 L25.2 16 L27.5 20.2 L33 19 L31 11 L23 6 Q18 8.5 13 6 Z"
+                                fill="#18181b" stroke="#09090b" stroke-width="0.75" stroke-linejoin="round" />
+                            <path d="M13 6 Q18 8.5 23 6 Q18 10 13 6 Z" fill="#27272a" stroke="#09090b"
+                                stroke-width="0.5" />
+                            <line x1="3.5" y1="18" x2="8" y2="19.2" stroke="#27272a" stroke-width="0.6" />
+                            <line x1="28" y1="19.2" x2="32.5" y2="18" stroke="#27272a" stroke-width="0.6" />
+                            <!-- Blue Tactical Vest (Standard) -->
+                            <path
+                                d="M11.5 6.5 L14.5 6.2 Q18 12 21.5 6.2 L24.5 6.5 Q26 11 26 16 L26 27.5 L10 27.5 L10 16 Q10 11 11.5 6.5 Z"
+                                fill="#1d4ed8" stroke="#172554" stroke-width="0.8" />
+                            <line x1="18" y1="12" x2="18" y2="27.5" stroke="#60a5fa" stroke-width="0.8" />
+                            <line x1="10" y1="16" x2="26" y2="16" stroke="#1e40af" stroke-width="0.6" />
+                            <rect x="8.5" y="19" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                            <rect x="24.5" y="19" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                            <rect x="8.5" y="23" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                            <rect x="24.5" y="23" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                        </svg>
+                        <span class="rank-title">Field Agent</span>
+                    </div>
+                    <p class="rank-desc">این رنک موظف است وظایف محوله را به درستی انجام داده، با سایر اعضای Agent همکاری
+                        کند و در طول عملیات از دستورات مسئول تیم و رنک های بالاتر پیروی کند. همچنین باید در صورت نیاز به
+                        اعضای رنکهای پایین تر کمک کرده، در حفظ نظم و هماهنگی تیم مشارکت داشته باشد و تخلفات یا مشکلات
+                        مشاهدهشده حین RP را به Agent Management یا Inspector گزارش دهد.</p>
+                    <div class="rank-cars-container">
+                        <span class="rank-cars-label">وسایل نقلیه مجاز:</span>
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/427.png" alt="427">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/420.png" alt="420">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/585.png" alt="585">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/468.png" alt="468">
+                    </div>
+                </div>
+
+                <!-- DEA Junior (icon4) -->
+                <div class="rank-card">
+                    <div class="rank-header">
+                        <!-- icon4: Black T-shirt + blue Tactical Vest -->
+                        <svg class="rank-icon-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Black T-Shirt Short Sleeves -->
+                            <path
+                                d="M13 6 L5 11 L3 19 L8.5 20.2 L10.8 16 L11 31 L25 31 L25.2 16 L27.5 20.2 L33 19 L31 11 L23 6 Q18 8.5 13 6 Z"
+                                fill="#18181b" stroke="#09090b" stroke-width="0.75" stroke-linejoin="round" />
+                            <path d="M13 6 Q18 8.5 23 6 Q18 10 13 6 Z" fill="#27272a" stroke="#09090b"
+                                stroke-width="0.5" />
+                            <line x1="3.5" y1="18" x2="8" y2="19.2" stroke="#27272a" stroke-width="0.6" />
+                            <line x1="28" y1="19.2" x2="32.5" y2="18" stroke="#27272a" stroke-width="0.6" />
+                            <!-- Blue Tactical Vest (Standard) -->
+                            <path
+                                d="M11.5 6.5 L14.5 6.2 Q18 12 21.5 6.2 L24.5 6.5 Q26 11 26 16 L26 27.5 L10 27.5 L10 16 Q10 11 11.5 6.5 Z"
+                                fill="#1d4ed8" stroke="#172554" stroke-width="0.8" />
+                            <line x1="18" y1="12" x2="18" y2="27.5" stroke="#60a5fa" stroke-width="0.8" />
+                            <line x1="10" y1="16" x2="26" y2="16" stroke="#1e40af" stroke-width="0.6" />
+                            <rect x="8.5" y="19" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                            <rect x="24.5" y="19" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                            <rect x="8.5" y="23" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                            <rect x="24.5" y="23" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                        </svg>
+                        <span class="rank-title">DEA Junior</span>
+                    </div>
+                    <p class="rank-desc">شرکت در آرپی های مربوط به DEA و همکاری با سایر اعضای DEA و عمل کردن به دستورات
+                        های رنک. کمک به هدایت نیروهای رنک پایین تر.</p>
+                    <div class="rank-cars-container">
+                        <span class="rank-cars-label">وسایل نقلیه مجاز:</span>
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/420.png" alt="420">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/585.png" alt="585">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/549.png" alt="549">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/529.png" alt="529">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/468.png" alt="468">
+                    </div>
+                </div>
+
+                <!-- Agent Junior (icon6) -->
+                <div class="rank-card">
+                    <div class="rank-header">
+                        <!-- icon6: Blue T-shirt + blue Tactical Vest (Detailed) -->
+                        <svg class="rank-icon-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Blue T-Shirt Short Sleeves -->
+                            <path
+                                d="M13 6 L5 11 L3 19 L8.5 20.2 L10.8 16 L11 31 L25 31 L25.2 16 L27.5 20.2 L33 19 L31 11 L23 6 Q18 8.5 13 6 Z"
+                                fill="#2563eb" stroke="#1d4ed8" stroke-width="0.75" stroke-linejoin="round" />
+                            <path d="M13 6 Q18 8.5 23 6 Q18 10 13 6 Z" fill="#1d4ed8" stroke="#1e40af"
+                                stroke-width="0.5" />
+                            <line x1="3.5" y1="18" x2="8" y2="19.2" stroke="#1d4ed8" stroke-width="0.6" />
+                            <line x1="28" y1="19.2" x2="32.5" y2="18" stroke="#1d4ed8" stroke-width="0.6" />
+                            <!-- Blue Tactical Vest (Detailed) -->
+                            <path
+                                d="M11.5 6.5 L14.5 6.2 Q18 12 21.5 6.2 L24.5 6.5 Q26 11 26 16 L26 27.5 L10 27.5 L10 16 Q10 11 11.5 6.5 Z"
+                                fill="#1e40af" stroke="#172554" stroke-width="0.8" />
+                            <line x1="18" y1="12" x2="18" y2="27.5" stroke="#93c5fd" stroke-width="0.8" />
+                            <!-- Detailed Elements -->
+                            <rect x="14" y="13.5" width="8" height="2.2" rx="0.5" fill="#1d4ed8" stroke="#60a5fa"
+                                stroke-width="0.5" />
+                            <rect x="11.2" y="17" width="4.5" height="3.8" rx="0.5" fill="#1e3a8a" stroke="#60a5fa"
+                                stroke-width="0.5" />
+                            <rect x="20.3" y="17" width="4.5" height="3.8" rx="0.5" fill="#1e3a8a" stroke="#60a5fa"
+                                stroke-width="0.5" />
+                            <line x1="11" y1="22.5" x2="25" y2="22.5" stroke="#bfdbfe" stroke-width="0.8"
+                                stroke-dasharray="1.8, 0.8" />
+                            <line x1="11" y1="24.8" x2="25" y2="24.8" stroke="#bfdbfe" stroke-width="0.8"
+                                stroke-dasharray="1.8, 0.8" />
+                            <line x1="11" y1="27" x2="25" y2="27" stroke="#bfdbfe" stroke-width="0.8"
+                                stroke-dasharray="1.8, 0.8" />
+                            <rect x="8.5" y="19" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                            <rect x="24.5" y="19" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                        </svg>
+                        <span class="rank-title">Agent Junior</span>
+                    </div>
+                    <p class="rank-desc">شرکت در رابری ها و آرپی های مربوط به Agent و همکاری با سایر اعضای Agent و عمل
+                        کردن به دستورات های رنک. کمک به هدایت نیروهای رنک پایین تر.</p>
+                    <div class="rank-cars-container">
+                        <span class="rank-cars-label">وسایل نقلیه مجاز:</span>
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/427.png" alt="427">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/420.png" alt="420">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/585.png" alt="585">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/468.png" alt="468">
+                    </div>
+                </div>
+
+                <!-- DEA 1-3 (icon5) -->
+                <div class="rank-card">
+                    <div class="rank-header">
+                        <!-- icon5: Black T-shirt -->
+                        <svg class="rank-icon-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Black T-Shirt Short Sleeves (No Vest) -->
+                            <path
+                                d="M13 6 L5 11 L3 19 L8.5 20.2 L10.8 16 L11 31 L25 31 L25.2 16 L27.5 20.2 L33 19 L31 11 L23 6 Q18 8.5 13 6 Z"
+                                fill="#18181b" stroke="#09090b" stroke-width="0.8" stroke-linejoin="round" />
+                            <path d="M13 6 Q18 8.5 23 6 Q18 10 13 6 Z" fill="#27272a" stroke="#09090b"
+                                stroke-width="0.6" />
+                            <line x1="3.5" y1="18" x2="8" y2="19.2" stroke="#27272a" stroke-width="0.6" />
+                            <line x1="28" y1="19.2" x2="32.5" y2="18" stroke="#27272a" stroke-width="0.6" />
+                            <!-- Subtle t-shirt chest crease -->
+                            <path d="M15 15 Q18 17 21 15" stroke="#27272a" stroke-width="0.6" stroke-linecap="round" />
+                            <line x1="11" y1="29.5" x2="25" y2="29.5" stroke="#27272a" stroke-width="0.6" />
+                        </svg>
+                        <span class="rank-title">DEA 1-3</span>
+                    </div>
+                    <p class="rank-desc">شرکت در آرپی های مربوط به DEA و همکاری با سایر اعضای DEA و عمل کردن به دستورات
+                        های رنک.</p>
+                    <div class="rank-cars-container">
+                        <span class="rank-cars-label">وسایل نقلیه مجاز:</span>
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/420.png" alt="420">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/585.png" alt="585">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/549.png" alt="549">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/529.png" alt="529">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/468.png" alt="468">
+                    </div>
+                </div>
+
+                <!-- Agent 1-3 (icon7) -->
+                <div class="rank-card">
+                    <div class="rank-header">
+                        <!-- icon7: Blue T-shirt + blue Tactical Vest -->
+                        <svg class="rank-icon-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Blue T-Shirt Short Sleeves -->
+                            <path
+                                d="M13 6 L5 11 L3 19 L8.5 20.2 L10.8 16 L11 31 L25 31 L25.2 16 L27.5 20.2 L33 19 L31 11 L23 6 Q18 8.5 13 6 Z"
+                                fill="#2563eb" stroke="#1d4ed8" stroke-width="0.75" stroke-linejoin="round" />
+                            <path d="M13 6 Q18 8.5 23 6 Q18 10 13 6 Z" fill="#1d4ed8" stroke="#1e40af"
+                                stroke-width="0.5" />
+                            <line x1="3.5" y1="18" x2="8" y2="19.2" stroke="#1d4ed8" stroke-width="0.6" />
+                            <line x1="28" y1="19.2" x2="32.5" y2="18" stroke="#1d4ed8" stroke-width="0.6" />
+                            <!-- Blue Tactical Vest (Standard) -->
+                            <path
+                                d="M11.5 6.5 L14.5 6.2 Q18 12 21.5 6.2 L24.5 6.5 Q26 11 26 16 L26 27.5 L10 27.5 L10 16 Q10 11 11.5 6.5 Z"
+                                fill="#1d4ed8" stroke="#172554" stroke-width="0.8" />
+                            <line x1="18" y1="12" x2="18" y2="27.5" stroke="#60a5fa" stroke-width="0.8" />
+                            <line x1="10" y1="16" x2="26" y2="16" stroke="#1e40af" stroke-width="0.6" />
+                            <rect x="8.5" y="19" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                            <rect x="24.5" y="19" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                            <rect x="8.5" y="23" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                            <rect x="24.5" y="23" width="3" height="1.6" rx="0.4" fill="#0f172a" />
+                        </svg>
+                        <span class="rank-title">Agent 1-3</span>
+                    </div>
+                    <p class="rank-desc">شرکت در رابری ها و آرپی های مربوط به Agent و همکاری با سایر اعضای Agent و عمل
+                        کردن به دستورات های رنک.</p>
+                    <div class="rank-cars-container">
+                        <span class="rank-cars-label">وسایل نقلیه مجاز:</span>
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/420.png" alt="420">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/585.png" alt="585">
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/468.png" alt="468">
+                    </div>
+                </div>
+
+                <!-- Training (icon8) -->
+                <div class="rank-card">
+                    <div class="rank-header">
+                        <!-- icon8: Blue T-shirt -->
+                        <svg class="rank-icon-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Blue T-Shirt Short Sleeves (No Vest) -->
+                            <path
+                                d="M13 6 L5 11 L3 19 L8.5 20.2 L10.8 16 L11 31 L25 31 L25.2 16 L27.5 20.2 L33 19 L31 11 L23 6 Q18 8.5 13 6 Z"
+                                fill="#2563eb" stroke="#1d4ed8" stroke-width="0.8" stroke-linejoin="round" />
+                            <path d="M13 6 Q18 8.5 23 6 Q18 10 13 6 Z" fill="#1d4ed8" stroke="#1e40af"
+                                stroke-width="0.6" />
+                            <line x1="3.5" y1="18" x2="8" y2="19.2" stroke="#1d4ed8" stroke-width="0.6" />
+                            <line x1="28" y1="19.2" x2="32.5" y2="18" stroke="#1d4ed8" stroke-width="0.6" />
+                            <path d="M15 15 Q18 17 21 15" stroke="#1d4ed8" stroke-width="0.6" stroke-linecap="round" />
+                            <line x1="11" y1="29.5" x2="25" y2="29.5" stroke="#1d4ed8" stroke-width="0.6" />
+                        </svg>
+                        <span class="rank-title">Training</span>
+                    </div>
+                    <p class="rank-desc">عضو جدیدی که طی فرآیند عضوگیری، تست آرپی را قبول شده و در این رنک باید یک بخش
+                        از فدرال را انتخاب کرده و آموزش ببیند. وظیفه دارد آموزشات بخش مورد علاقه خود، قوانین فکشن و کد
+                        های رادیویی فکشن را یاد بگیرد و سپس آزمون بدهد.</p>
+                    <div class="rank-cars-container">
+                        <span class="rank-cars-label">وسایل نقلیه مجاز:</span>
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/468.png" alt="468">
+                    </div>
+                </div>
+
+                <!-- Tobikh (icon9) -->
+                <div class="rank-card">
+                    <div class="rank-header">
+                        <!-- icon9: Gray T-shirt -->
+                        <svg class="rank-icon-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Gray T-Shirt Short Sleeves (No Vest) -->
+                            <path
+                                d="M13 6 L5 11 L3 19 L8.5 20.2 L10.8 16 L11 31 L25 31 L25.2 16 L27.5 20.2 L33 19 L31 11 L23 6 Q18 8.5 13 6 Z"
+                                fill="#64748b" stroke="#475569" stroke-width="0.8" stroke-linejoin="round" />
+                            <path d="M13 6 Q18 8.5 23 6 Q18 10 13 6 Z" fill="#475569" stroke="#334155"
+                                stroke-width="0.6" />
+                            <line x1="3.5" y1="18" x2="8" y2="19.2" stroke="#475569" stroke-width="0.6" />
+                            <line x1="28" y1="19.2" x2="32.5" y2="18" stroke="#475569" stroke-width="0.6" />
+                            <path d="M15 15 Q18 17 21 15" stroke="#475569" stroke-width="0.6" stroke-linecap="round" />
+                            <line x1="11" y1="29.5" x2="25" y2="29.5" stroke="#475569" stroke-width="0.6" />
+                        </svg>
+                        <span class="rank-title">Tobikh</span>
+                    </div>
+                    <p class="rank-desc">عضوی بنا بر انجام تخلفی تا یه تایم مشخصی توبیخ شده و قابلیت استفاده از امکانات
+                        فکشن را ندارد.</p>
+                    <div class="rank-cars-container">
+                        <span class="rank-cars-label">وسایل نقلیه مجاز:</span>
+                        <img class="rank-car-img" width="135" height="68" loading="lazy" decoding="async"
+                            src="./Cars/0.png" alt="0">
+                    </div>
+                </div>
+            </div>
+        </section>
+            </div>
+
+            <div class="tab-panel" id="tab-other-rp" data-tab="other-rp" data-title="سایر آرپی‌های فکشن">
+        <section id="other-RP">
+            <h2 style="border-top: 6px solid var(--color-punish);" id="heading-other-rp">
+                <svg class="section-icon icon-punish" viewBox="0 0 24 24" width="22" height="22" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7" />
+                </svg>
+                سایر آرپی‌های فکشن
+            </h2>
+            <p>در این بخش با آرپی هایی آشنا خواهید شد که بین بخش های DEA و Agent مشترک هستند. هر دو بخش باید در این آرپی
+                ها همکاری لازم را انجام دهند.</p>
+            <h3>
+                <!-- Cargo Ship Icon -->
+                <svg class="section-icon icon-blue" viewBox="0 0 24 24" width="20" height="20" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+                    <path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76" />
+                    <path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6" />
+                    <path d="M12 10v4" />
+                    <path d="M12 2v3" />
+                </svg>
+                قوانین و روند آرپی هیست کارگو شیپ (Cargo Ship)
+            </h3>
+            <p>
+                هیست <b>Cargo Ship</b> یکی از آرپی‌های مختص به فکشن فدرال می‌باشد که در آن نیروهای فکشن موظف به مقابله
+                با
+                گنگ‌ها و جلوگیری از سرقت محموله کشتی هستند.
+            </p>
+            <ul>
+                <li><b>تعداد نفرات:</b> تعداد گنگ‌ها ۶ نفر و تعداد نیروهای فدرال حداکثر ۶ نفر می‌باشد.</li>
+                <li><b>تیم:</b> فقط افراد گانر و رنک Field Agent به بالا مجاز به شرکت در این آرپی می‌باشند.</li>
+                <li><b>نحوه اعزام:</b> با توجه به برتری دید از بالا به پایین در کشتی، ترجیحاً ۲ نفر به صورت زمینی اعزام
+                    شده و بقیه از طریق هوایی وارد کشتی شوند.</li>
+                <li><b>شروع درگیری:</b> در این هیست مذاکره بین گنگ و فدرال انجام نمی‌شود و به محض برخورد گنگ و فدرال،
+                    فایت شروع خواهد شد.</li>
+                <li><b>در این آرپی باید از هلیکوپتر های فکشن استفاده شود.</b></li>
+            </ul>
+
+            <br>
+            <h3>
+                <!-- Green Cargo Parcel / Package with Weed / Cannabis Leaf -->
+                <svg class="section-icon icon-weed" viewBox="0 0 24 24" width="22" height="22" fill="none"
+                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16.5" rx="2" />
+                    <path d="M3 8.5h18" stroke-width="1.3" />
+                    <path d="M12 4v4.5" stroke-width="1.3" />
+                    <path
+                        d="M12 9.5c-.3 1.2-.4 2.2 0 3.3-1-.6-2-.8-3.2-.8.8.8 1.7 1.5 2.6 1.8-.8.3-1.6.8-2.2 1.5 1 0 1.9-.3 2.6-.7v3.2h.4v-3.2c.7.4 1.6.7 2.6.7-.6-.7-1.4-1.2-2.2-1.5.9-.3 1.8-1 2.6-1.8-1.2 0-2.2.2-3.2.8.4-1.1.3-2.1 0-3.3z"
+                        fill="currentColor" stroke="none" />
+                </svg>
+                قوانین و روند آرپی محموله مواد مخدر (Weed)
+            </h3>
+
+            <p>
+                آرپی محموله Weed یکی دیگر از RP های فکشن است که <b>اعزام و حضور تمامی اعضای فکشن در آن الزامی
+                    می‌باشد.</b>
+            </p>
+            <p>زمانی که این آرپی توسط گنگ استارت می شود، هشدار آن برای اعضای فکشن ارسال خواهد شد و منطقه ای در نقشه،
+                علامت گذاری می شود.</p>
+            <p><b>خلاصه & وظایف RP:</b></p>
+            <ul>
+                <li>
+                    گنگ‌ها قصد دارند محموله مواد مخدر را به یک NPC تحویل دهند.
+                </li>
+                <li>
+                    <b>اقدامات ابتدایی:</b> تمام اعضا باید سریعا موقعیت NPC را در منطقه پیدا کرده و قبل از رسیدن گنگ‌ها،
+                    منطقه را
+                    کاملا در دست بگیرند تا مانع تحویل محموله شوند.
+                </li>
+                <li>
+                    <b>قانون شلیک:</b> تمام افراد متفرقه و مشکوک که در اطراف موقعیت NPC حضور دارند تهدید
+                    محسوب می شوند و نیروهای فدرال اجازه دارند هر شخص مشکوکی در آن محدوده را ناک کنند.
+                </li>
+                <li>
+                    <b>نحوه برخورد با حامل محموله:</b> در این آرپی، شخصی که محموله Weed دارد نباید Clear شود و باید به
+                    بازداشت منتقل شود.
+                </li>
+            </ul>
+
+            <br>
+            <h3>
+                <!-- Roadblock Barrier / Checkpoint (مانع ایست بازرسی) -->
+                <svg class="section-icon icon-rose" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="6" width="18" height="7" rx="1" />
+                    <path d="M9 6l-4 7M14 6l-4 7M19 6l-4 7" />
+                    <path d="M6 13v8M18 13v8M3.5 21h5M15.5 21h5" />
+                    <path d="M10.5 6V4.5a1.5 1.5 0 0 1 3 0V6" />
+                </svg>
+                قوانین و روند آرپی ایست بازرسی
+            </h3>
+            <p>یکی دیگر از آرپی های DEA ایست بازرسی است و به منظور شناسایی افراد مجرم و ایجاد امنیت جاده ها می باشد. فقط
+                با اجازه
+                Dispatcher به بالا امکان‌پذیر است (حضور
+                Dispatcher, Inspector یا DEA Management الزامی است). بخش Agent نیز با اجازه می‌تواند کمک کند.</p>
+            <ul>
+                <li>متوقف کردن ماشین ها، درخواست کارت شناسایی، استعلام، بازرسی بدنی و بازرسی ماشین.</li>
+                <li>هدف: توقیف مواد/سلاح غیرمجاز و بازداشت افراد دارای Wanted.</li>
+                <li>به ماشین های درحال فرار می توانید بدون اخطار تیزر بزنید.</li>
+                <li>حکم تیر جنگی فقط در صورت ایم گرفتن مجرم به سمت شما صادر است.</li>
+            </ul>
+
+        </section>
+            </div>
+
+            <div class="tab-panel" id="tab-commands" data-tab="commands" data-title="لیست دستورات و کامندها">
+        <section id="sec-commands">
+            <h2 style="border-top: 6px solid var(--fbi-blue);" id="heading-commands">
+                <svg class="section-icon icon-navy" viewBox="0 0 24 24" width="22" height="22" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="4 17 10 11 4 5" />
+                    <line x1="12" y1="19" x2="20" y2="19" />
+                </svg>
+                لیست دستورات و کامند ها در فکشن
+            </h2>
+
+            <p>توجه داشته باشید که در <b>چت T</b> دستورات حتماً باید با علامت <span class="command-badge"
+                    style="direction: ltr; font-family: Consolas, 'RubikLatin', monospace;">/</span> شروع شوند (برای
+                مثال <span class="command-badge"
+                    style="direction: ltr; font-family: Consolas, 'RubikLatin', monospace;">/duty</span>)، اما در
+                <b>کنسول F8</b> دستورات باید بدون <span class="command-badge"
+                    style="direction: ltr; font-family: Consolas, 'RubikLatin', monospace;">/</span> وارد شوند (برای
+                مثال <span class="command-badge"
+                    style="direction: ltr; font-family: Consolas, 'RubikLatin', monospace;">duty</span>).
+            </p>
+
+            <ul>
+                <li><span class="command-badge"
+                        style="direction: ltr; font-family: Consolas, 'RubikLatin', monospace; margin-left: 6px;">/f
+                        Message</span>
+                    این دستور برای پیام دادن داخل فکشن به کار می رود.</li>
+                <li><span class="command-badge"
+                        style="direction: ltr; font-family: Consolas, 'RubikLatin', monospace; margin-left: 6px;">/duty</span>
+                    این دستور برای پوشیدن لباس کار استفاده میشود.</li>
+                <li><span class="command-badge"
+                        style="direction: ltr; font-family: Consolas, 'RubikLatin', monospace; margin-left: 6px;">/badge</span>
+                    با این دستور، رنک و فکشن شما در اسم مشخص می شود.</li>
+                <li><span class="command-badge"
+                        style="direction: ltr; font-family: Consolas, 'RubikLatin', monospace; margin-left: 6px;">/backup</span>
+                    این دستور برای غیرفعال کردن GPS شما در نقشه می باشد.</li>
+                <li><span class="command-badge"
+                        style="direction: ltr; font-family: Consolas, 'RubikLatin', monospace; margin-left: 6px;">/cuff
+                        ID</span>
+                    این دستور برای زدن دستبند به فرد مشکوک استفاده میشود.</li>
+                <li><span class="command-badge"
+                        style="direction: ltr; font-family: Consolas, 'RubikLatin', monospace; margin-left: 6px;">/uncuff</span>
+                    این دستور برای باز کردن آن فردی هست که توسط خود شما دست بند زده شده است.</li>
+                <li><span class="command-badge"
+                        style="direction: ltr; font-family: Consolas, 'RubikLatin', monospace; margin-left: 6px;">/arrest</span>
+                    این دستور برای زندانی کردن یک شخص در زندان فدرال بکار می رود.</li>
+                <li><span class="command-badge"
+                        style="direction: ltr; font-family: Consolas, 'RubikLatin', monospace; margin-left: 6px;">/fastrope</span>
+                    با استفاده از این دستور، زمانی که داخل هلیکوپتر هستید میتوانید با طناب به سرعت و ایمن روی زمین فرود
+                    بیایید.</li>
+                <li><span class="command-badge"
+                        style="direction: ltr; font-family: Consolas, 'RubikLatin', monospace; margin-left: 6px;">/rbs</span>
+                    با استفاده از این دستور میتوانید موانع متنوع را در محل موردنظر قرار دهید تا در عملیات ها بتوانید پشت
+                    آن پناه بگیرید.</li>
+                <li><span class="command-badge"
+                        style="direction: ltr; font-family: Consolas, 'RubikLatin', monospace; margin-left: 6px;">/nearbyrb</span>
+                    این دستور کمک می کند آیدی rb های نزدیک خودتان را پیدا کنید تا بتوانید آن را حذف کنید.</li>
+                <li><span class="command-badge"
+                        style="direction: ltr; font-family: Consolas, 'RubikLatin', monospace; margin-left: 6px;">/delrb
+                        ID</span>
+                    با این دستور می توانید rb مشخص شده را پاک کنید</li>
+                <li><span class="command-badge"
+                        style="direction: ltr; font-family: Consolas, 'RubikLatin', monospace; margin-left: 6px;">/m
+                        Message</span>
+                    این دستور برای نقش آفرینی در فکشن است و عبارت های مهم در حین آرپی با این دستور اعلام می شود.</li>
+                <li><span class="command-badge"
+                        style="direction: ltr; font-family: Consolas, 'RubikLatin', monospace; margin-left: 6px;">/clear
+                        ID</span>
+                    این دستور برای گرفتن وسایل غیر مجاز مجرمان میباشد.</li>
+                <li><span class="command-badge"
+                        style="direction: ltr; font-family: Consolas, 'RubikLatin', monospace; margin-left: 6px;">/mdc</span>
+                    این دستور به شما کمک میکند اطلاعات بازیکنان داخل شهر را ببینید و سابقه آنها و افراد دارای وانتد را
+                    مشاهده کنید.</li>
+                <li><span class="command-badge"
+                        style="direction: ltr; font-family: Consolas, 'RubikLatin', monospace; margin-left: 6px;">/selfrevive</span>
+                    این دستور فقط داخل تمامی اتاق های تمرین فکشن کار میکند و زمانی که شما کشته میشوید با این دستور
+                    میتوانید مجدد خودتون رو زنده کنید.</li>
+                <li><span class="command-badge"
+                        style="direction: ltr; font-family: Consolas, 'RubikLatin', monospace; margin-left: 6px;">/gate</span>
+                    این دستور برای باز و بسته کردن درب پارکینگ فدرال استفاده میشود.</li>
+            </ul>
+
+            <br>
+            <h3>
+                <svg class="section-icon icon-blue" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <line x1="6" y1="8" x2="6.01" y2="8" />
+                    <line x1="10" y1="8" x2="10.01" y2="8" />
+                    <line x1="14" y1="8" x2="14.01" y2="8" />
+                    <line x1="18" y1="8" x2="18.01" y2="8" />
+                    <line x1="6" y1="12" x2="6.01" y2="12" />
+                    <line x1="10" y1="12" x2="10.01" y2="12" />
+                    <line x1="14" y1="12" x2="14.01" y2="12" />
+                    <line x1="18" y1="12" x2="18.01" y2="12" />
+                    <line x1="7" y1="16" x2="17" y2="16" />
+                </svg>
+                آموزش بایند کردن دستور ها
+            </h3>
+            <p>گاهی برای راحت تر کردن دستورات میتوانیم آنها را رویه یک دکمه بایند کنیم و از آن داخل آرپی ها به صورت سریع
+                تر استفاده کنیم.</p>
+
+            <div class="cmd-card" style="margin: 12px 0 16px 0;">
+                <div class="cmd-card-header">
+                    <span class="cmd-card-title">
+                        <svg class="section-icon icon-blue" viewBox="0 0 24 24" width="16" height="16" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="4 17 10 11 4 5" />
+                            <line x1="12" y1="19" x2="20" y2="19" />
+                        </svg>
+                        ساختار دستور بایند (Bind Syntax)
+                    </span>
+                    <span class="cmd-card-badge">چت T</span>
+                </div>
+                <div class="cmd-list">
+                    <div class="cmd-row">
+                        <code class="cmd-text">/bind [key] [cmd]</code>
+                        <button type="button" class="cmd-copy-btn" onclick="copyCmd(this)" title="کپی دستور">
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>کپی</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <p><b>برای مثال :</b></p>
+            <ul>
+                <li>
+                    <b
+                        style="direction: ltr; display: inline-block; color: #092e5e; font-family: Consolas, 'RubikLatin', monospace;">/bind
+                        6 duty</b>
+                    <br>
+                    زمانی که داخل اتاق دیوتی باشید میتوانید با زدن دکمه 6 دیوتی کنید دیگر نیاز به زدن دستور <span
+                        style="direction: ltr; display: inline-block;">/duty</span> ندارید.
+                </li>
+                <li>
+                    <b
+                        style="direction: ltr; display: inline-block; color: #092e5e; font-family: Consolas, 'RubikLatin', monospace;">/bind
+                        h gate</b>
+                    <br>
+                    میتوانید با زدن دکمه h در پارکینگ فدرال را باز کنید.
+                </li>
+            </ul>
+
+            <br>
+            <h3>
+                <svg class="section-icon icon-rose" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10.5L18 5v14L3 13.5v-3z" />
+                    <path d="M7.5 14.3L9 19.5a1 1 0 0 0 1 .7h1.2a1 1 0 0 0 1-.9l-.7-3.6" />
+                    <path d="M21 9.5a4.5 4.5 0 0 1 0 5" />
+                </svg>
+                لیست بایند های آماده مگافون
+            </h3>
+            <p>این بایند هارو حتما خط به خط در F8 بفرستید و برای اخطار دادن و یا صادر کردن حکم تیر، بهتر و راحت تر عمل
+                کنید.</p>
+
+            <div class="cmd-card" style="margin: 14px 0 18px 0;">
+                <div class="cmd-card-header">
+                    <span class="cmd-card-title">
+
+                        بایند های اخطار و صدور حکم تیر (مگافون)
+                    </span>
+                    <span class="cmd-card-badge">کنسول F8</span>
+                </div>
+                <div class="cmd-list">
+                    <div class="cmd-row">
+                        <code
+                            class="cmd-text">bind 1 m | F.B.I | Ekhtar 1/3 Dast Hato Bzar Ro Saret Va Taslim Sho !!!</code>
+                        <button type="button" class="cmd-copy-btn" onclick="copyCmd(this)" title="کپی دستور">
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>کپی</span>
+                        </button>
+                    </div>
+                    <div class="cmd-row">
+                        <code
+                            class="cmd-text">bind 2 m | F.B.I | Ekhatr 2/3 Tavasot Federal Mohasere Shodid Sarii Taslim Shavid !!!</code>
+                        <button type="button" class="cmd-copy-btn" onclick="copyCmd(this)" title="کپی دستور">
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>کپی</span>
+                        </button>
+                    </div>
+                    <div class="cmd-row">
+                        <code
+                            class="cmd-text">bind 3 m | F.B.I | Ekhtar 3/3 Zodtar Taslim Shavid Ya Hokme Tir Sader Mishavad !!!</code>
+                        <button type="button" class="cmd-copy-btn" onclick="copyCmd(this)" title="کپی دستور">
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>کپی</span>
+                        </button>
+                    </div>
+                    <div class="cmd-row">
+                        <code class="cmd-text">bind 4 m | F.B.I | Hokme Tir Sadere !!!</code>
+                        <button type="button" class="cmd-copy-btn" onclick="copyCmd(this)" title="کپی دستور">
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>کپی</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cmd-card" style="margin: 14px 0 18px 0;">
+                <div class="cmd-card-header">
+                    <span class="cmd-card-title">
+
+                        بایند های Agent
+                    </span>
+                    <span class="cmd-card-badge">کنسول F8</span>
+                </div>
+                <div class="cmd-list">
+                    <div class="cmd-row">
+                        <code class="cmd-text">bind 5 | F.B.I | Dar Mahal !!!</code>
+                        <button type="button" class="cmd-copy-btn" onclick="copyCmd(this)" title="کپی دستور">
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>کپی</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cmd-card" style="margin: 14px 0 18px 0;">
+                <div class="cmd-card-header">
+                    <span class="cmd-card-title">
+
+                        بایند های DEA
+                    </span>
+                    <span class="cmd-card-badge">کنسول F8</span>
+                </div>
+                <div class="cmd-list">
+                    <div class="cmd-row">
+                        <code
+                            class="cmd-text">bind 5 m | F.B.I | Bezan Baghal Va Piade sho Dar Ghere In Sorat Hokme Tir Sader Mishe !!!</code>
+                        <button type="button" class="cmd-copy-btn" onclick="copyCmd(this)" title="کپی دستور">
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>کپی</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+            </div>
+
+            <div class="tab-panel" id="tab-radio-codes" data-tab="radio-codes" data-title="کد های رادیویی">
+        <section id="sec-radio-codes">
+            <h2 style="border-top: 6px solid var(--color-arrest);" id="heading-radio-codes">
+                <svg class="section-icon icon-rose" viewBox="0 0 24 24" width="22" height="22" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="7" y="8" width="10" height="13.5" rx="2" />
+                    <line x1="10" y1="8" x2="10" y2="2.5" />
+                    <line x1="15" y1="8" x2="15" y2="5.5" />
+                    <path d="M7 11.5H5.5v3H7" />
+                </svg>
+                کد های رادیویی
+            </h2>
+            <p><strong>کد های رادیویی فکشن برای خلاصه کردن پیام:</strong> کدهای رادیویی برای ارتباطات سریع و استاندارد
+                استفاده میشوند. درک و استفاده صحیح از آنها حیاتی است.</p>
+
+            <div class="radio-grid">
+                <!-- کد 10-1 متمایز -->
+                <div class="radio-item radio-item-priority">
+                    <span class="radio-code">10 - 1</span>
+                    <span class="radio-meaning">همه نیرو ها فورا در جلسه حاضر شوند</span>
+                </div>
+
+                <!-- هم‌خانواده ۱: پاسخ‌گویی (10-4, 10-5) -->
+                <div class="radio-family-box fam-reply">
+                    <div class="radio-family-grid">
+                        <div class="radio-item">
+                            <span class="radio-code">10 - 4</span>
+                            <span class="radio-meaning">تأیید شد</span>
+                        </div>
+                        <div class="radio-item">
+                            <span class="radio-code">10 - 5</span>
+                            <span class="radio-meaning">رد شد</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- هم‌خانواده ۲: موقعیت و پشتیبانی (10-2, 10-20, 10-52, 10-70) -->
+                <div class="radio-family-box fam-support">
+                    <div class="radio-family-grid">
+                        <div class="radio-item">
+                            <span class="radio-code">10 - 2</span>
+                            <span class="radio-meaning">برای اعلام موقعیت X به کار میرود</span>
+                        </div>
+                        <div class="radio-item">
+                            <span class="radio-code">10 - 20</span>
+                            <span class="radio-meaning">درخواست بک آپ در موقعیت X</span>
+                        </div>
+                        <div class="radio-item">
+                            <span class="radio-code">10 - 52</span>
+                            <span class="radio-meaning">درخواست مدیک در موقعیت X</span>
+                        </div>
+                        <div class="radio-item">
+                            <span class="radio-code">10 - 70</span>
+                            <span class="radio-meaning">درخواست پشتیبانی از بقیه فکشن ها</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- هم‌خانواده ۳: رابری و رابرها (10-10, 10-11, 10-12, 10-90) -->
+                <div class="radio-family-box fam-rob">
+                    <div class="radio-family-grid">
+                        <div class="radio-item">
+                            <span class="radio-code">10 - 10</span>
+                            <span class="radio-meaning">اعلام win رابری</span>
+                        </div>
+                        <div class="radio-item">
+                            <span class="radio-code">10 - 11</span>
+                            <span class="radio-meaning">اعلام lose رابری</span>
+                        </div>
+                        <div class="radio-item">
+                            <span class="radio-code">10 - 12</span>
+                            <span class="radio-meaning">اعلام فرار رابر ها در رابری</span>
+                        </div>
+                        <div class="radio-item">
+                            <span class="radio-code">10 - 90</span>
+                            <span class="radio-meaning">اطلاع به آرمی برای بازداشت رابر ها</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- هم‌خانواده ۴: مجوزهای ویژه (10-14, 10-17) -->
+                <div class="radio-family-box fam-perm">
+                    <div class="radio-family-grid">
+                        <div class="radio-item">
+                            <span class="radio-code">10 - 14</span>
+                            <span class="radio-meaning">اجازه برداشتن ماشین بنز یا هلیکوپتر</span>
+                        </div>
+                        <div class="radio-item">
+                            <span class="radio-code">10 - 17</span>
+                            <span class="radio-meaning">درخواست استفاده از دیوتی آندرکاور</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- سایر کدهای رادیویی -->
+                <div class="radio-item">
+                    <span class="radio-code">10 - 3</span>
+                    <span class="radio-meaning">رادیو خلوت یا در جلسه سکوت اختیار کنید</span>
+                </div>
+                <div class="radio-item">
+                    <span class="radio-code">10 - 6</span>
+                    <span class="radio-meaning">پیام قبلی نادیده گرفته شود</span>
+                </div>
+                <div class="radio-item">
+                    <span class="radio-code">10 - 25</span>
+                    <span class="radio-meaning">درحال بازگشت به استیشن</span>
+                </div>
+                <div class="radio-item">
+                    <span class="radio-code">10 - 35</span>
+                    <span class="radio-meaning">درخواست OffDuty نهایتا ۳۰ دقیقه</span>
+                </div>
+                <div class="radio-item">
+                    <span class="radio-code">10 - 80</span>
+                    <span class="radio-meaning">چک وانتد برای یک منطقه یا فکشن</span>
+                </div>
+                <div class="radio-item">
+                    <span class="radio-code">C - 100</span>
+                    <span class="radio-meaning">ریسپاون ماشین های فکشن</span>
+                </div>
+            </div>
+        </section>
+            </div>
+
+            <div class="section-pager" id="sectionPager">
+                <button type="button" class="pager-btn" id="prevTabBtn" onclick="stepTab(-1)">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                    <span id="prevTabLabel">بخش قبلی</span>
+                </button>
+                <span class="pager-indicator" id="pagerIndicator">بخش ۱ از ۹</span>
+                <button type="button" class="pager-btn" id="nextTabBtn" onclick="stepTab(1)">
+                    <span id="nextTabLabel">بخش بعدی</span>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6" />
+                    </svg>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Clean Minimalist Footer -->
+    <div class="footer-container">
+        <!-- بخش متن اصلی -->
+        <div style="text-align: center; color: #ffffff; font-size: 15px;">
+            <p style="margin: 0 0 6px 0; color: #ffffff;"><strong>تهیه و تنظیم شده توسط:</strong>
+                <par2 style="margin: 0; color: #ffffff;">&nbsp;تیم مدیریت فکشن بزرگ فدرال (F.B.I)</par2>
+            </p>
+        </div>
+
+        <!-- بخش واترمارک/کردیت مخفی -->
+        <p style="color: #4b6587; font-size: 12px; text-align: center; margin: 16px 0 0 0;">
+            در صورت مشاهده هرگونه ابهام یا اشکال در متن، می‌توانید از طریق تلگرام با آیدی YasinKam@ در ارتباط باشید.
+        </p>
+    </div>
+
+    <!-- Interactive navigation & clipboard helpers -->
+    <script>
+        const TAB_ORDER = [
+            'recruitment',
+            'base-rules',
+            'agent-training',
+            'dea-training',
+            'rank-system',
+            'rank-duties',
+            'other-rp',
+            'commands',
+            'radio-codes'
+        ];
+
+        const HASH_ALIASES = {
+            'heading-recruitment': 'recruitment',
+            'sec-recruitment': 'recruitment',
+            'heading-base-rules': 'base-rules',
+            'sec-base-rules': 'base-rules',
+            'heading-agent-training': 'agent-training',
+            'sec-agent-training': 'agent-training',
+            'heading-dea-training': 'dea-training',
+            'sec-dea-training': 'dea-training',
+            'heading-rank-system': 'rank-system',
+            'sec-rank-system': 'rank-system',
+            'heading-rank-duties': 'rank-duties',
+            'sec-rank-duties': 'rank-duties',
+            'other-rp': 'other-rp',
+            'heading-commands': 'commands',
+            'sec-commands': 'commands',
+            'heading-radio-codes': 'radio-codes',
+            'sec-radio-codes': 'radio-codes'
+        };
+
+        let currentTab = 'recruitment';
+
+        function resolveTabId(raw) {
+            if (!raw) return 'recruitment';
+            const cleaned = raw.replace(/^#/, '').trim();
+            if (TAB_ORDER.includes(cleaned)) return cleaned;
+            const lower = cleaned.toLowerCase();
+            return HASH_ALIASES[lower] || HASH_ALIASES[cleaned] || 'recruitment';
+        }
+
+        function toPersianDigits(num) {
+            return String(num).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+        }
+
+        function toggleMobileMenu() {
+            const sideNav = document.getElementById('sideNav');
+            const menuBtn = document.getElementById('mobileMenuBtn');
+            if (!sideNav) return;
+            const isOpen = sideNav.classList.toggle('open');
+            if (menuBtn) menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        function closeMobileMenu() {
+            const sideNav = document.getElementById('sideNav');
+            const menuBtn = document.getElementById('mobileMenuBtn');
+            if (sideNav) sideNav.classList.remove('open');
+            if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        function switchTab(targetId, updateHash = true) {
+            const tabId = resolveTabId(targetId);
+            currentTab = tabId;
+
+            document.querySelectorAll('.tab-panel').forEach((panel) => {
+                panel.classList.toggle('active', panel.dataset.tab === tabId);
+            });
+
+            document.querySelectorAll('.nav-btn').forEach((btn) => {
+                btn.classList.toggle('active', btn.dataset.target === tabId);
+            });
+
+            let activePill = null;
+            document.querySelectorAll('.mobile-nav-pill').forEach((pill) => {
+                const isActive = pill.dataset.target === tabId;
+                pill.classList.toggle('active', isActive);
+                if (isActive) activePill = pill;
+            });
+
+            if (activePill) {
+                activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+
+            updatePager(tabId);
+            closeMobileMenu();
+
+            if (updateHash && window.location.hash !== '#' + tabId) {
+                history.replaceState(null, '', '#' + tabId);
+            }
+
+            const mainEl = document.getElementById('mainContent');
+            if (mainEl) {
+                const top = mainEl.getBoundingClientRect().top + window.scrollY;
+                if (window.scrollY > top - 64) {
+                    window.scrollTo({ top: Math.max(0, top - 64), behavior: 'smooth' });
+                }
+            }
+        }
+
+        function updatePager(tabId) {
+            const idx = TAB_ORDER.indexOf(tabId);
+            const prevBtn = document.getElementById('prevTabBtn');
+            const nextBtn = document.getElementById('nextTabBtn');
+            const prevLabel = document.getElementById('prevTabLabel');
+            const nextLabel = document.getElementById('nextTabLabel');
+            const indicator = document.getElementById('pagerIndicator');
+
+            if (indicator) {
+                indicator.textContent = 'بخش ' + toPersianDigits(idx + 1) + ' از ' + toPersianDigits(TAB_ORDER.length);
+            }
+
+            if (prevBtn && prevLabel) {
+                if (idx > 0) {
+                    const prevPanel = document.getElementById('tab-' + TAB_ORDER[idx - 1]);
+                    prevBtn.disabled = false;
+                    prevLabel.textContent = 'قبلی: ' + (prevPanel ? prevPanel.dataset.title : '');
+                } else {
+                    prevBtn.disabled = true;
+                    prevLabel.textContent = 'بخش اول';
+                }
+            }
+
+            if (nextBtn && nextLabel) {
+                if (idx < TAB_ORDER.length - 1) {
+                    const nextPanel = document.getElementById('tab-' + TAB_ORDER[idx + 1]);
+                    nextBtn.disabled = false;
+                    nextLabel.textContent = 'بعدی: ' + (nextPanel ? nextPanel.dataset.title : '');
+                } else {
+                    nextBtn.disabled = true;
+                    nextLabel.textContent = 'بخش آخر';
+                }
+            }
+        }
+
+        function stepTab(delta) {
+            const idx = TAB_ORDER.indexOf(currentTab);
+            const nextIdx = idx + delta;
+            if (nextIdx >= 0 && nextIdx < TAB_ORDER.length) {
+                switchTab(TAB_ORDER[nextIdx]);
+            }
+        }
+
+        function copyTextWithFeedback(btn, textToCopy) {
+            if (!btn || !textToCopy) return;
+
+            function showCopied() {
+                if (btn.dataset.copying === '1') return;
+                btn.dataset.copying = '1';
+                const originalHtml = btn.innerHTML;
+                btn.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin-left: 4px;"><polyline points="20 6 9 17 4 12"/></svg><span>کپی شد!</span>';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.innerHTML = originalHtml;
+                    btn.classList.remove('copied');
+                    delete btn.dataset.copying;
+                }, 2000);
+            }
+
+            function fallbackCopy(text) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showCopied();
+                } catch (e) {
+                    console.error('Copy failed', e);
+                }
+                document.body.removeChild(ta);
+            }
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(textToCopy).then(showCopied).catch(() => {
+                    fallbackCopy(textToCopy);
+                });
+            } else {
+                fallbackCopy(textToCopy);
+            }
+        }
+
+        function copyCmd(btn) {
+            const row = btn.closest('.cmd-row');
+            if (!row) return;
+            const codeEl = row.querySelector('.cmd-text');
+            if (!codeEl) return;
+            copyTextWithFeedback(btn, codeEl.innerText.trim());
+        }
+
+        function copyLog(btn) {
+            const card = btn.closest('.log-template-card');
+            if (!card) return;
+            const contentEl = card.querySelector('.log-template-content');
+            if (!contentEl) return;
+            copyTextWithFeedback(btn, contentEl.innerText.trim());
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.location.hash) {
+                switchTab(window.location.hash, false);
+            } else {
+                updatePager('recruitment');
+            }
+        });
+
+        window.addEventListener('hashchange', () => {
+            switchTab(window.location.hash, false);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeMobileMenu();
+            }
+        });
+    </script>
+</body>
+
+</html>
